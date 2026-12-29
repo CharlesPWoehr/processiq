@@ -1,0 +1,582 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102b3d"><title>ProcessIQ · Engineering simulation & optimization</title><style>:root{--bg:#eef3f5;--panel:#fff;--ink:#153146;--muted:#607785;--border:#dbe4e9;--accent:#087f85;--accent-dark:#075c61;--light:#e1f3f1;--warn:#aa6a21;--danger:#b94449;--shadow:0 3px 12px #17384b0a;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #00979c;outline-offset:2px}button:hover:not(:disabled){filter:brightness(.97)}button,input,select{border-radius:6px}input,select{min-width:0;padding:8px 9px;border:1px solid #cfdce2;color:var(--ink);background:white;width:100%}input:invalid{border-color:var(--danger)}a{color:var(--accent-dark)}h1,h2,h3,h4,p{margin-top:0}h1{font-size:25px;letter-spacing:-.7px;line-height:1.15;margin-bottom:6px}h2{font-size:19px;letter-spacing:-.3px;margin-bottom:10px}h3{font-size:14px;margin-bottom:9px}small,.muted{color:var(--muted)}.eyebrow{font-size:10px;text-transform:uppercase;font-weight:800;letter-spacing:1.5px;color:var(--accent)}.topbar{height:70px;background:#102b3d;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 26px;gap:16px}.brand{display:flex;align-items:center;gap:12px}.brand strong{font-size:23px;letter-spacing:-1px}.brand strong span{color:#6bd9d3}.brand small{display:block;font-size:8px;letter-spacing:1.65px;font-weight:700;color:#aac4ce}.logo{border:1px solid #549caa;background:#244c5e;border-radius:9px;display:grid;place-content:center;grid-auto-flow:column;height:43px;width:43px;font-size:17px;font-weight:800;letter-spacing:-1.2px}.logo span{color:#7be5da}.header-actions{display:flex;align-items:center;gap:8px}.version{font-size:11px;color:#a9c4ce;margin-right:12px}.btn{display:inline-flex;justify-content:center;gap:6px;align-items:center;padding:8px 13px;border:1px solid var(--border);background:#fff;color:var(--ink);font-weight:650;white-space:nowrap;font-size:12px}.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.topbar .btn.primary{background:#19a4a1;border-color:#19a4a1;color:#082f34}.btn.subtle{color:#dcecf1;background:#203c4e;border-color:#365365}.btn.ghost{background:transparent}.btn.danger{color:var(--danger)}.btn.small{padding:5px 9px;font-size:11px}.nav{display:flex}#nav{background:white;border-bottom:1px solid var(--border);display:flex;padding:0 24px;gap:24px;overflow-x:auto}#nav button{background:none;border:0;border-radius:0;padding:14px 0 11px;color:var(--muted);font-weight:650;border-bottom:3px solid transparent;white-space:nowrap}#nav button.active{border-bottom-color:var(--accent);color:var(--accent-dark)}.page{padding:22px 25px;max-width:1800px;margin:auto}.page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.page-head p{margin-bottom:0;color:var(--muted)}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.status{display:flex;gap:7px;align-items:center;border:1px solid var(--border);background:#fff;padding:7px 11px;border-radius:20px;font-size:12px;white-space:nowrap}.dot{width:8px;height:8px;background:#a6b6be;border-radius:50%}.status.good{border-color:#b8dfd7;color:#075c50}.good .dot{background:#209a78}.status.bad{color:var(--danger);border-color:#eec5c6}.bad .dot{background:#c8494d}.status.stale{color:var(--warn)}.stale .dot{background:#dca148}.panel{background:white;border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);min-width:0}.workspace{display:grid;grid-template-columns:180px minmax(460px,1fr) 272px;gap:12px;min-height:520px;height:calc(100vh - 245px)}.toolbox,.properties{overflow:auto;padding:15px}.toolbox h3,.properties h3{font-size:12px;text-transform:uppercase;letter-spacing:.9px;color:var(--muted)}.toolbox .tool{width:100%;display:flex;align-items:center;gap:9px;text-align:left;padding:8px 7px;margin:3px 0;border:1px solid transparent;background:white;color:var(--ink);font-size:12px;font-weight:600}.tool:hover{border-color:var(--border);background:#f0f7f7}.tool svg{width:27px;height:25px;flex:none;color:var(--accent-dark)}.workspace-center{display:flex;flex-direction:column;overflow:hidden}.canvas-bar{border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:5px}.canvas-bar .actions{gap:4px}.canvas-bar .btn{font-size:11px;padding:5px 8px}.active-tool{background:var(--light)!important;color:var(--accent-dark)!important;border-color:#98d5ce!important}.canvas-wrap{flex:1;min-height:350px;position:relative;overflow:hidden;background:#f8fbfc}.flowsheet{width:100%;height:100%;display:block;touch-action:none;user-select:none}.flowsheet .node{cursor:grab}.flowsheet .node:active{cursor:grabbing}.flowsheet .port{cursor:crosshair}.flowsheet .edge{cursor:pointer}.flowsheet .port:hover{fill:#13b3a9;stroke:#fff;stroke-width:3}.flowsheet text{pointer-events:none}.canvas-footer{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:11px;color:var(--muted);border-top:1px solid var(--border);background:#fff;gap:8px}.canvas-footer kbd{font-family:inherit;color:var(--ink);font-weight:600}.props-title{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:11px;margin-bottom:12px;gap:4px}.props-title strong{font-size:15px}.props-title small{display:block}.props-text{font-size:12px;color:var(--muted);margin:14px 0}.field{display:block;font-size:12px;font-weight:600;margin:11px 0}.field span{display:flex;justify-content:space-between;gap:4px;align-items:center;margin-bottom:4px}.field span em{font-size:10px;color:var(--muted);font-style:normal;font-weight:400}.properties input,.properties select{padding:6px 8px;font-size:12px}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.props-rows{border-top:1px solid var(--border);margin-top:13px;padding-top:11px}.props-rows div{display:flex;justify-content:space-between;padding:5px 0;font-size:11px;gap:10px}.props-rows b{text-align:right}.hint{font-size:11px;color:var(--muted);line-height:1.5}.alert{background:#fff4e7;color:#865019;border:1px solid #ead3b7;padding:12px 14px;border-radius:8px;margin-bottom:12px;font-size:13px}.alert.error{background:#fff0f0;color:#a13f44;border-color:#efc2c5}.alert.good{background:#e6f5ef;color:#216952;border-color:#c4e5d7}.footer-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px}.mini{padding:12px 15px}.mini small{font-size:10px;text-transform:uppercase;font-weight:700;letter-spacing:.6px}.mini b{display:block;font-size:19px;letter-spacing:-.5px}.mini span{font-size:10px;color:var(--muted);font-weight:500}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:15px}.kpi{padding:18px}.kpi .eyebrow{font-size:10px;letter-spacing:.8px}.kpi b{display:block; font-size:27px;letter-spacing:-.75px;margin:3px 0}.kpi small{font-size:11px}.content-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:14px;margin-bottom:14px}.content-grid.equal{grid-template-columns:1fr 1fr}.section{padding:18px;margin-bottom:14px}.content-grid .section{margin-bottom:0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.section-head h2{margin-bottom:0}.section-head p{margin:3px 0;font-size:12px;color:var(--muted)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px;white-space:nowrap}th{background:#f2f6f7;font-size:10px;letter-spacing:.35px;text-transform:uppercase;color:#526a79}td,th{padding:10px 11px;border-bottom:1px solid #e4ebef}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:0}td strong{font-weight:700}.pass{color:#12825e;font-weight:700}.fail{color:#b94449;font-weight:700}.bar-row{display:grid;grid-template-columns:145px 1fr 95px;gap:10px;align-items:center;font-size:12px;margin:12px 0}.bar-track{height:9px;background:#e6edf0;border-radius:10px;overflow:hidden}.bar-fill{height:100%;background:var(--accent);border-radius:10px}.bar-row b{text-align:right}.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}.form-grid .field{margin:0}.var-row{display:grid;grid-template-columns:minmax(150px,2.2fr) minmax(70px,1fr) minmax(70px,1fr) 30px;gap:8px;align-items:center;margin:8px 0}.constraint-row{display:grid;grid-template-columns:minmax(145px,2fr) 85px minmax(70px,1fr) 30px;gap:8px;margin:8px 0;align-items:center}.x-btn{border:1px solid var(--border);background:#fff;padding:8px;color:var(--danger);font-size:12px}.form-head{font-size:10px;letter-spacing:.3px;text-transform:uppercase;font-weight:700;color:var(--muted)}.chart{width:100%;height:auto;display:block;min-height:190px}.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:10px 0}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.empty{padding:40px;text-align:center;color:var(--muted);font-size:13px;background:#f7fafb;border-radius:8px}.empty h2{color:var(--ink);margin-bottom:6px}.callout{padding:13px;background:#eaf6f5;border-left:3px solid var(--accent);border-radius:5px;font-size:12px;color:#275c60;margin:10px 0}.opt-action{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:15px}.doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.doc-grid .section{margin:0}.doc-grid p,.doc-grid li{font-size:13px;line-height:1.65;color:#46616e}.formula{display:block;font:13px ui-monospace,monospace;background:#eef4f6;border:1px solid #dce7eb;border-radius:5px;padding:9px 11px;margin:8px 0}.badge{padding:3px 7px;border-radius:12px;background:#e2f2f0;color:#126f70;font-size:10px;font-weight:700;white-space:nowrap}.inline-select{width:auto;font-size:12px;max-width:250px}.progress{height:6px;background:#cce5e4;border-radius:5px;overflow:hidden;margin:10px 0}.progress:after{content:"";display:block;background:var(--accent);width:35%;height:100%;animation:progress 1s infinite alternate}@keyframes progress{to{transform:translateX(185%)}}#toast{position:fixed;bottom:18px;right:20px;max-width:400px;z-index:15;background:#12374a;color:white;padding:10px 16px;border-radius:7px;box-shadow:0 4px 20px #17384b33;opacity:0;pointer-events:none;transition:.15s}#toast.show{opacity:1}.subheading{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:700;margin:13px 0 6px}.reaction{background:#f3f7f8;border:1px solid var(--border);border-radius:7px;padding:9px;margin:8px 0}.reaction .field{margin:7px 0}.reaction input{background:#fff}.divider{border:0;border-top:1px solid var(--border);margin:12px 0}
+@media(max-width:1150px){.workspace{grid-template-columns:145px minmax(360px,1fr) 235px}.toolbox,.properties{padding:10px}.version{display:none}.page{padding:17px 15px}.topbar{padding:0 15px}.footer-strip{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:850px){.workspace{grid-template-columns:125px 1fr;min-height:680px;height:auto}.properties{grid-column:1/-1;max-height:420px}.workspace-center{height:440px}.cards{grid-template-columns:repeat(2,1fr)}.content-grid,.content-grid.equal,.doc-grid{grid-template-columns:1fr}.topbar .btn.subtle{display:none}.page-head{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr 1fr}}
+@media print{body{background:white}#nav,.topbar,.actions,.btn,#toast,.workspace,.opt-action{display:none!important}.page{padding:0}.panel{box-shadow:none}.section{break-inside:avoid}.cards{grid-template-columns:repeat(2,1fr)}.content-grid{display:block}.page-head{display:block}.page-head p{font-size:11px}}
+</style></head><body>
+<header class="topbar"><div class="brand"><span class="logo">P<span>IQ</span></span><div><strong>Process<span>IQ</span></strong><small>PROCESS ENGINEERING WORKSPACE</small></div></div><div class="header-actions"><span class="version">v1.0 · Engineering prototype</span><button id="import" class="btn subtle">Import</button><button id="save" class="btn subtle">Save locally</button><button id="export" class="btn subtle">Export JSON</button><button id="run" class="btn primary">▶ Run simulation</button></div></header>
+<nav id="nav" aria-label="Workspace navigation"></nav>
+<main id="main"></main>
+<div id="toast" role="status"></div><input id="file" type="file" accept=".json,application/json" hidden>
+<script>// Units: kg/h, kmol/h, deg C, kPa absolute, m, m3, kW, kJ/kg/K.
+const R = 8.314462618, REF = 25;
+const sum = v => v.reduce((a,b)=>a+b,0);
+const dot = (a,b)=>sum(a.map((v,i)=>v*b[i]));
+const finite = (v,label,min=-Infinity,max=Infinity)=>{
+  if(typeof v!=='number'||!Number.isFinite(v)||v<min||v>max) throw Error(label+' must be between '+min+' and '+max);
+  return v;
+};
+const positive = (v,label)=>finite(v,label,1e-12);
+const copy = x=>JSON.parse(JSON.stringify(x));
+const defaultComponents = [
+  {name:'A',mw:100,cp:2.5,density:1000},
+  {name:'B',mw:100,cp:2.5,density:1000},
+  {name:'C',mw:100,cp:2.5,density:1000},
+  {name:'I',mw:100,cp:2.5,density:1000}
+];
+const definitions = {
+  feed:{label:'Feed',in:[],out:['out'],defaults:{flow:1000,T:25,P:300,fractions:[.8,0,0,.2]}},
+  product:{label:'Product',in:['in'],out:[],defaults:{role:'product'}},
+  mixer:{label:'Mixer',in:['in'],out:['out'],multiple:true,defaults:{}},
+  splitter:{label:'Splitter',in:['in'],out:['out','branch'],defaults:{fraction:.8}},
+  pump:{label:'Pump',in:['in'],out:['out'],defaults:{P:500,eff:.8}},
+  pipe:{label:'Pipe',in:['in'],out:['out'],defaults:{length:100,diameter:.08,roughness:.000045,viscosity:.001,K:3,elevation:0}},
+  heater:{label:'Heater / cooler',in:['in'],out:['out'],defaults:{T:75}},
+  exchanger:{label:'Heat exchanger',in:['hot','cold'],out:['hot','cold'],defaults:{area:20,U:.4}},
+  reactor:{label:'CSTR',in:['in'],out:['out'],defaults:{T:80,volume:2,reactant:0,reactions:[{name:'Desired',nu:[-1,1,0,0],kRef:1,E:45,Tref:75,dH:-35},{name:'Side',nu:[-1,0,1,0],kRef:.12,E:80,Tref:75,dH:-20}]}},
+  separator:{label:'Recovery separator',in:['in'],out:['out','reject'],defaults:{recoveries:[.05,.94,.06,.03]}},
+  recycle:{label:'Recycle',in:['in'],out:['out'],defaults:{}},
+  purge:{label:'Purge',in:['in'],out:[],defaults:{role:'waste'}}
+};
+function makeStream(m,T,P,components){
+  if(m.length!==components.length||m.some(v=>!Number.isFinite(v)||v< -1e-8)) throw Error('Invalid component flow');
+  m=m.map(v=>Math.max(0,v)); finite(T,'Temperature (°C)',-100,500);positive(P,'Absolute pressure (kPa)');
+  const mass=sum(m), molar=sum(m.map((v,i)=>v/components[i].mw)), volume=sum(m.map((v,i)=>v/components[i].density)), C=dot(m,components.map(c=>c.cp));
+  return {m,T,P,mass,molar,volume,density:mass>0?mass/volume:0,cp:mass>0?C/mass:0,H:C*(T-REF)/3600, fractions:m.map(v=>mass?v/mass:0)};
+}
+const scaled=(s,f,c)=>makeStream(s.m.map(v=>v*f),s.T,s.P,c);
+const withTP=(s,T,P,c)=>makeStream(s.m,T,P,c);
+function mix(streams,c){
+  const m=c.map((_,i)=>sum(streams.map(s=>s.m[i]))), C=dot(m,c.map(x=>x.cp));
+  return makeStream(m,C?REF+3600*sum(streams.map(s=>s.H))/C:REF,Math.min(...streams.filter(s=>s.mass>1e-9).map(s=>s.P),...(!streams.some(s=>s.mass>1e-9)?[101.325]:[])),c);
+}
+function frictionFactor(Re,rel){
+  if(Re===0)return 0; if(Re<2300)return 64/Re;
+  const turbulent=.25/(Math.log10(rel/3.7+5.74/Re**.9)**2);
+  if(Re>=4000)return turbulent; const w=(Re-2300)/1700;return (1-w)*64/Re+w*turbulent;
+}
+function runEquipment(node,inputs,c){
+  const p=node.p, s=inputs.in?.[0], result={outputs:{},heat:0,power:0,reactionHeat:0,metrics:{},generation:c.map(()=>0)};
+  const out=(x,name='out')=>result.outputs[name]=x;
+  const same=(x=s)=>out(x);
+  switch(node.type){
+    case 'feed':{
+      const m=p.fractions; if(!Array.isArray(m)||m.length!==c.length||m.some(v=>!Number.isFinite(v)||v<0||v>1)||Math.abs(sum(m)-1)>1e-7)throw Error('Feed mass fractions must sum to 1');
+      out(makeStream(m.map(x=>x*positive(p.flow,'Feed flow')),p.T,p.P,c));break;
+    }
+    case 'product':case 'purge':result.metrics={flow:s.mass};break;
+    case 'mixer':out(mix(inputs.in,c));break;
+    case 'splitter':{const f=finite(p.fraction,'Outlet fraction',0,1);out(scaled(s,f,c));out(scaled(s,1-f,c),'branch');break;}
+    case 'recycle':same();break;
+    case 'pump':{
+      const P=positive(p.P,'Pump discharge pressure'), e=finite(p.eff,'Pump efficiency',1e-6,1), dp=P-s.P;
+      if(dp< -1e-8)throw Error('Pump discharge pressure cannot be lower than inlet pressure');
+      const hydraulic=s.volume/3600*dp;
+      result.power=hydraulic/e;result.metrics={head:s.density?dp*1000/(s.density*9.80665):0,hydraulic,pressureRise:dp};
+      out(withTP(s,s.T,P,c));break;}
+    case 'pipe':{
+      const d=positive(p.diameter,'Pipe diameter'),L=finite(p.length,'Pipe length',0),rough=finite(p.roughness,'Roughness',0,d/2),mu=positive(p.viscosity,'Viscosity'),K=finite(p.K,'Minor loss coefficient',0),z=finite(p.elevation,'Elevation');
+      const v=s.volume/3600/(Math.PI*d*d/4),Re=s.density*v*d/mu,f=frictionFactor(Re,rough/d),dp=(f*L/d+K)*s.density*v*v/2000+s.density*9.80665*z/1000;
+      result.metrics={Re,friction:f,velocity:v,pressureDrop:dp};out(withTP(s,s.T,s.P-dp,c));break;}
+    case 'heater':{const o=withTP(s,p.T,s.P,c);out(o);result.heat=o.H-s.H;break;}
+    case 'exchanger':{
+      const h=inputs.hot[0],l=inputs.cold[0],UA=finite(p.area,'Area',0)*positive(p.U,'U'),Ch=h.mass*h.cp/3600,Cl=l.mass*l.cp/3600;
+      const mn=Math.min(Ch,Cl),mx=Math.max(Ch,Cl),cr=mx?mn/mx:0,ntu=mn?UA/mn:0;
+      const eps=!mn?0:Math.abs(cr-1)<1e-8?ntu/(1+ntu):(1-Math.exp(-ntu*(1-cr)))/(1-cr*Math.exp(-ntu*(1-cr)));
+      const q=eps*mn*(h.T-l.T);
+      if(h.mass&&l.mass&&h.T<l.T)throw Error('Heat exchanger hot inlet is colder than cold inlet');
+      out(withTP(h,Ch?h.T-q/Ch:h.T,h.P,c),'hot');out(withTP(l,Cl?l.T+q/Cl:l.T,l.P,c),'cold');
+      result.metrics={duty:q,effectiveness:eps,NTU:ntu,UA};break;}
+    case 'separator':{
+      if(!Array.isArray(p.recoveries)||p.recoveries.length!==c.length)throw Error('Specify one recovery for each component');
+      p.recoveries.forEach(v=>finite(v,'Recovery',0,1));
+      const m=s.m.map((v,i)=>v*p.recoveries[i]);out(makeStream(m,s.T,s.P,c));out(makeStream(s.m.map((v,i)=>v-m[i]),s.T,s.P,c),'reject'); break;}
+    case 'reactor':{
+      const T=finite(p.T,'Reactor temperature',-100,500),V=positive(p.volume,'Reactor volume'),a=finite(p.reactant,'Reactant index',0,c.length-1);
+      if(!Number.isInteger(a)||!Array.isArray(p.reactions)||!p.reactions.length)throw Error('Specify reactant and reactions');
+      const n=s.m.map((v,i)=>v/c[i].mw),tau=s.volume?V/s.volume:0;
+      const ks=p.reactions.map(r=>{
+        if(!Array.isArray(r.nu)||r.nu.length!==c.length||r.nu.some(v=>!Number.isFinite(v))||r.nu[a]!==-1||r.nu.some((v,i)=>i!==a&&v<0))throw Error('Each reaction must consume one mole of the selected reactant and only form products');
+        if(Math.abs(dot(r.nu,c.map(x=>x.mw)))>1e-6)throw Error('Reaction '+r.name+' does not conserve mass');
+        const k=finite(r.kRef,'Reference rate constant',0)*Math.exp(-finite(r.E,'Activation energy',0)*1000/R*(1/(T+273.15)-1/(finite(r.Tref,'Reference temperature',-100,500)+273.15)));
+        if(!Number.isFinite(k))throw Error('Kinetic rate overflow');return k;
+      });
+      const totalK=sum(ks),nA=n[a]/(1+totalK*tau),ext=ks.map(k=>k*tau*nA);
+      let reactionHeat=0;
+      p.reactions.forEach((r,j)=>{r.nu.forEach((v,i)=>{n[i]+=v*ext[j];result.generation[i]+=v*ext[j]*c[i].mw;});reactionHeat+=ext[j]*finite(r.dH,'Heat of reaction')/3.6;});
+      const o=makeStream(n.map((v,i)=>v*c[i].mw),T,s.P,c);
+      out(o);result.reactionHeat=reactionHeat;result.heat=o.H-s.H+reactionHeat;
+      result.metrics={tau,conversion:sum(ext)/(sum(ext)+nA||1),yield:ext[0]/(sum(ext)+nA||1),selectivity:sum(ext)?ext[0]/sum(ext):0,extents:ext,rateConstants:ks};break;}
+    default:throw Error('Unsupported equipment type '+node.type);
+  }
+  const ins=Object.values(inputs).flat(),outs=Object.values(result.outputs);
+  if(node.type!=='feed'&&!['product','purge'].includes(node.type)){
+    result.massResidual=sum(outs.map(x=>x.mass))-sum(ins.map(x=>x.mass));
+    result.componentResidual=c.map((_,i)=>sum(outs.map(x=>x.m[i]))-sum(ins.map(x=>x.m[i]))-result.generation[i]);
+    result.energyResidual=sum(outs.map(x=>x.H))-sum(ins.map(x=>x.H))+result.reactionHeat-result.heat;
+  }else {result.massResidual=0;result.componentResidual=c.map(()=>0);result.energyResidual=0;}
+  return result;
+}
+
+
+
+function prepare(config){
+  const c=config.components,nodes=config.nodes,edges=config.edges;
+  if(!Array.isArray(c)||!c.length||c.length>12||!Array.isArray(nodes)||!nodes.length||nodes.length>100||!Array.isArray(edges)||edges.length>250)throw Error('Invalid flowsheet size');
+  c.forEach(x=>{positive(x.mw,'Molecular weight');positive(x.cp,'Heat capacity');positive(x.density,'Density');});
+  const by=new Map(nodes.map(n=>[n.id,n]));
+  if(by.size!==nodes.length)throw Error('Duplicate equipment IDs');
+  if(new Set(edges.map(e=>e.id)).size!==edges.length)throw Error('Duplicate stream IDs');
+  const incoming=new Map(nodes.map(n=>[n.id,[]])),outgoing=new Map(nodes.map(n=>[n.id,[]]));
+  for(const n of nodes)if(!definitions[n.type]||!n.p)throw Error('Unknown equipment: '+n.name);
+  for(const e of edges){
+    const a=by.get(e.from),b=by.get(e.to);
+    if(!a||!b||a===b||!definitions[a.type].out.includes(e.out)||!definitions[b.type].in.includes(e.in))throw Error('Invalid stream connection '+e.id);
+    outgoing.get(a.id).push(e);incoming.get(b.id).push(e);
+  }
+  for(const n of nodes){
+    const d=definitions[n.type];
+    for(const p of d.in){const k=incoming.get(n.id).filter(e=>e.in===p).length;if(!k||(!d.multiple&&k!==1))throw Error(n.name+': connect '+p+' inlet'+(d.multiple?'':' to exactly one stream'));}
+    for(const p of d.out)if(outgoing.get(n.id).filter(e=>e.out===p).length!==1)throw Error(n.name+': connect '+p+' outlet to exactly one stream');
+  }
+  const feeds=nodes.filter(n=>n.type==='feed'),sinks=nodes.filter(n=>!definitions[n.type].out.length);
+  if(!feeds.length||!sinks.length)throw Error('Add at least one feed and one product or purge');
+  function reach(seeds,map,field){const seen=new Set(seeds.map(n=>n.id)),q=[...seen];while(q.length)for(const e of map.get(q.shift()))if(!seen.has(e[field])){seen.add(e[field]);q.push(e[field]);}return seen;}
+  if(reach(feeds,outgoing,'to').size!==nodes.length||reach(sinks,incoming,'from').size!==nodes.length)throw Error('Every equipment item must lie on a path from feed to product or purge');
+  const tears=edges.filter(e=>by.get(e.from).type==='recycle'),tearIDs=new Set(tears.map(e=>e.id));
+  const pending=new Map(nodes.map(n=>[n.id,incoming.get(n.id).filter(e=>!tearIDs.has(e.id)).length]));
+  const queue=nodes.filter(n=>pending.get(n.id)===0),order=[];
+  while(queue.length){const n=queue.shift();order.push(n);for(const e of outgoing.get(n.id))if(!tearIDs.has(e.id)){pending.set(e.to,pending.get(e.to)-1);if(!pending.get(e.to))queue.push(by.get(e.to));}}
+  if(order.length!==nodes.length)throw Error('Unbroken cycle: insert Recycle equipment on each feedback loop');
+  return {c,by,incoming,outgoing,tears,tearIDs,order,feeds,sinks};
+}
+function simulate(config){
+  try{
+    const {c,by,incoming,outgoing,tears,tearIDs,order,feeds,sinks}=prepare(config);
+    const tolerance=finite(config.solver?.tolerance??1e-7,'Convergence tolerance',1e-12,.01),maxIterations=finite(config.solver?.maxIterations??300,'Maximum iterations',1,2000),relax=finite(config.solver?.relax??.7,'Relaxation factor',.01,1);
+    let guesses=new Map(tears.map(e=>[e.id,makeStream(c.map(()=>0),25,101.325,c)]));
+    let streams=new Map(),equipment=new Map(),history=[],converged=false,iteration=0;
+    function pass(){
+      streams=new Map(guesses);equipment=new Map();
+      for(const n of order){
+        const input={};for(const e of incoming.get(n.id)){const s=streams.get(e.id);if(!s)throw Error('Missing stream '+e.id);(input[e.in]??=[]).push(s);}
+        let r;try{r=runEquipment(n,input,c);}catch(err){throw Error(n.name+': '+err.message);}
+        equipment.set(n.id,r);
+        for(const e of outgoing.get(n.id))if(!tearIDs.has(e.id))streams.set(e.id,r.outputs[e.out]);
+      }
+    }
+    for(iteration=1;iteration<=maxIterations;iteration++){
+      pass();let err=0;const next=new Map();
+      for(const e of tears){
+        const old=guesses.get(e.id),n=equipment.get(e.from).outputs[e.out];
+        for(let i=0;i<c.length;i++)err=Math.max(err,Math.abs(n.m[i]-old.m[i])/Math.max(1,n.mass,old.mass));
+        if(n.mass>1e-7)err=Math.max(err,Math.abs(n.H-old.H)/Math.max(1,Math.abs(n.H),Math.abs(old.H)),Math.abs(n.P-old.P)/Math.max(1,n.P,old.P));
+        const m=old.m.map((v,i)=>(1-relax)*v+relax*n.m[i]),cap=dot(m,c.map(x=>x.cp));
+        const T=cap?25+3600*((1-relax)*old.H+relax*n.H)/cap:n.T;
+        next.set(e.id,makeStream(m,T,n.P,c));
+      }
+      history.push(err);
+      if(err<=tolerance){converged=true;break;}
+      guesses=next;
+    }
+    if(!converged)return {ok:false,error:'Recycle did not converge within '+maxIterations+' iterations',history,iterations:maxIterations};
+    const feedStreams=feeds.map(n=>equipment.get(n.id).outputs.out),sinkStreams=sinks.map(n=>({node:n,s:streams.get(incoming.get(n.id)[0].id)}));
+    const generation=c.map((_,i)=>sum([...equipment.values()].map(r=>r.generation[i])));
+    const massIn=sum(feedStreams.map(s=>s.mass)),massOut=sum(sinkStreams.map(x=>x.s.mass));
+    const residuals={mass:massOut-massIn,components:c.map((_,i)=>sum(sinkStreams.map(x=>x.s.m[i]))-sum(feedStreams.map(s=>s.m[i]))-generation[i]),energy:sum(sinkStreams.map(x=>x.s.H))-sum(feedStreams.map(s=>s.H))+sum([...equipment.values()].map(r=>r.reactionHeat-r.heat))};
+    return {ok:true,streams:Object.fromEntries(streams),equipment:Object.fromEntries(equipment),history,iterations:iteration,residuals,feedStreams,sinkStreams};
+  }catch(e){return {ok:false,error:e.message,history:[]};}
+}
+
+
+
+const defaultEconomics={hours:8000,rawPrices:[1,0,0,.2],productPrices:[0,4.5,0,0],electricity:.12,heating:.045,cooling:.018,waste:.18,electricCO2:.37,heatCO2:.23,coolCO2:.06,capital:0,productIndex:1,reactantIndex:0};
+function evaluateEconomics(config,result){
+  if(!result.ok)throw Error(result.error);
+  const e=config.economics,c=config.components;
+  for(const k of ['hours','electricity','heating','cooling','waste','electricCO2','heatCO2','coolCO2','capital'])finite(e[k],k,0,k==='hours'?8784:Infinity);
+  for(const k of ['rawPrices','productPrices']){if(!Array.isArray(e[k])||e[k].length!==c.length)throw Error('Price lists need one value per component');e[k].forEach(v=>finite(v,'Price',0));}
+  const a=finite(e.reactantIndex,'Reactant index',0,c.length-1),b=finite(e.productIndex,'Product index',0,c.length-1);if(!Number.isInteger(a)||!Number.isInteger(b))throw Error('Choose one component');
+  const feed=result.feedStreams,prod=result.sinkStreams.filter(x=>x.node.type==='product'&&x.node.p.role!=='waste').map(x=>x.s),waste=result.sinkStreams.filter(x=>x.node.type==='purge'||x.node.p.role==='waste').map(x=>x.s);
+  const comp=(streams,i)=>sum(streams.map(s=>s.m[i]));
+  const total=streams=>sum(streams.map(s=>s.mass));
+  const massIn=total(feed),productMass=total(prod),production=comp(prod,b),wasteRate=total(waste),feedA=comp(feed,a),outA=comp(prod,a)+comp(waste,a),netB=production-comp(feed,b);
+  const equipment=Object.values(result.equipment),electric=sum(equipment.map(r=>r.power)),heating=sum(equipment.map(r=>Math.max(0,r.heat))),cooling=sum(equipment.map(r=>Math.max(0,-r.heat)));
+  const annual=(rate)=>rate*e.hours;
+  const revenue=annual(sum(c.map((_,i)=>comp(prod,i)*e.productPrices[i]))),raw=annual(sum(c.map((_,i)=>comp(feed,i)*e.rawPrices[i]))),utility=annual(electric*e.electricity+heating*e.heating+cooling*e.cooling),disposal=annual(wasteRate*e.waste),cost=raw+utility+disposal,margin=revenue-cost;
+  const energy=heating+cooling+electric,carbon=annual(electric*e.electricCO2+heating*e.heatCO2+cooling*e.coolCO2);
+  const reactors=config.nodes.filter(n=>n.type==='reactor'), allStreams=Object.values(result.streams);
+  return {production,purity:productMass?production/productMass:0,yield:feedA?netB/feedA*c[a].mw/c[b].mw:0,conversion:feedA?(feedA-outA)/feedA:0,singlePass:reactors.length?result.equipment[reactors[0].id].metrics.conversion:0,
+    massIn,productMass,wasteRate,utilization:massIn?productMass/massIn:0,wasteIntensity:production?wasteRate/production:null,energy,energyIntensity:production?energy/production:null,electric,heating,cooling,carbon,revenue,raw,utility,disposal,cost,margin,capital:e.capital,payback:margin>0&&e.capital>0?e.capital/margin:null,maxT:reactors.length?Math.max(...reactors.map(n=>n.p.T)):0,minDeliveryP:Math.min(...(prod.length?prod.map(s=>s.P):[0])),maxP:Math.max(...allStreams.map(s=>s.P)),maxFlow:Math.max(...allStreams.map(s=>s.mass))};
+}
+
+
+
+
+const makeNode=(id,type,name,x,y,p={})=>({id,type,name,x,y,p:{...copy(definitions[type].defaults),...p}});
+const connect=(id,from,to,out='out',input='in')=>({id,from,to,out,in:input});
+const base=(name,nodes,edges,economics={})=>({name,components:copy(defaultComponents),nodes,edges,economics:{...copy(defaultEconomics),...economics},solver:{tolerance:1e-7,maxIterations:300,relax:.75}});
+function manufacturing(){
+  return base('Continuous manufacturing',[
+    makeNode('F','feed','Fresh feed',90,230),makeNode('M','mixer','Mixer',245,230),makeNode('H','heater','Preheater',400,230,{T:65}),
+    makeNode('R','reactor','CSTR',555,230,{T:80,volume:2}),makeNode('S','separator','Separator',710,230),makeNode('P','product','Product',865,230),
+    makeNode('SP','splitter','Recycle split',710,410,{fraction:.72}),makeNode('REC','recycle','Recycle',245,410),makeNode('W','purge','Purge',865,410)
+  ],[connect('S1','F','M'),connect('S2','M','H'),connect('S3','H','R'),connect('S4','R','S'),connect('S5','S','P'),connect('S6','S','SP','reject'),connect('S7','SP','REC'),connect('S8','REC','M'),connect('S9','SP','W','branch')]);
+}
+function pumping(){
+  return base('Pumping and piping',[
+    makeNode('F','feed','Liquid supply',130,260,{flow:36000,T:25,P:101.325,fractions:[0,1,0,0]}),
+    makeNode('PU','pump','Transfer pump',360,260,{P:400,eff:.8}),
+    makeNode('PI','pipe','Transfer line',590,260,{length:250,diameter:.1,K:8,elevation:8}),
+    makeNode('P','product','Delivery',820,260)
+  ],[connect('S1','F','PU'),connect('S2','PU','PI'),connect('S3','PI','P')],{rawPrices:[0,0,0,0],productPrices:[0,0,0,0]});
+}
+function recovery(){
+  return base('Industrial heat recovery',[
+    makeNode('HF','feed','Hot process feed',100,135,{flow:3000,T:150,P:300,fractions:[0,1,0,0]}),
+    makeNode('CF','feed','Cold process feed',100,375,{flow:2500,T:25,P:300,fractions:[0,1,0,0]}),
+    makeNode('HX','exchanger','Heat recovery',350,250,{U:.3,area:10}),
+    makeNode('C','heater','Final cooler',600,135,{T:55}),makeNode('H','heater','Final heater',600,375,{T:110}),
+    makeNode('HP','product','Cooled product',825,135),makeNode('CP','product','Heated product',825,375)
+  ],[connect('S1','HF','HX','out','hot'),connect('S2','CF','HX','out','cold'),connect('S3','HX','C','hot'),connect('S4','HX','H','cold'),connect('S5','C','HP'),connect('S6','H','CP')],{rawPrices:[0,0,0,0],productPrices:[0,0,0,0]});
+}
+const examples={manufacturing,pumping,recovery};
+
+
+
+
+
+const metricDefs={
+  margin:['Annual contribution margin','$/yr','max'],production:['Target production','kg/h','max'],yield:['Target molar yield','mol/mol','max'],purity:['Target mass purity','fraction','max'],
+  cost:['Modeled operating cost','$/yr','min'],energy:['Utility duty magnitude','kW','min'],wasteRate:['Waste generation','kg/h','min'],carbon:['Utility-related emissions','kg CO₂e/yr','min'],
+  conversion:['Overall reactant conversion','fraction','max'],electric:['Electrical power','kW','min'],heating:['Heating duty','kW','min'],cooling:['Cooling duty','kW','min'],
+  maxT:['Maximum reactor temperature','°C','min'],minDeliveryP:['Minimum product delivery pressure','kPa abs','max'],maxP:['Maximum pressure','kPa abs','min'],maxFlow:['Maximum stream flow','kg/h','min'],massIn:['Fresh feed','kg/h','min'],utility:['Utility expense','$/yr','min']
+};
+const fields={feed:{flow:['Feed flow','kg/h',1,1e6],T:['Feed temperature','°C',-100,500],P:['Feed pressure','kPa abs',1,1e6]},pump:{P:['Discharge pressure','kPa abs',1,1e6],eff:['Efficiency','fraction',.01,1]},pipe:{diameter:['Diameter','m',.001,10]},heater:{T:['Outlet temperature','°C',-100,500]},reactor:{T:['Reactor temperature','°C',-100,500],volume:['Reactor volume','m³',.001,1e5]},splitter:{fraction:['Main outlet fraction','fraction',0,1]},exchanger:{area:['Area','m²',0,1e6]}};
+function availableVariables(config){return config.nodes.flatMap(n=>Object.entries(fields[n.type]||{}).map(([key,f])=>({id:n.id,key,label:n.name+' · '+f[0],unit:f[1],min:f[2],max:f[3],value:n.p[key]})));}
+function setVariables(config,vars,values){const c=copy(config);vars.forEach((v,i)=>{const n=c.nodes.find(n=>n.id===v.id);if(!n||!fields[n.type]?.[v.key])throw Error('Unsupported adjustable variable');finite(values[i],v.key,fields[n.type][v.key][2],fields[n.type][v.key][3]);n.p[v.key]=values[i];});return c;}
+function assessment(config,constraints=[]){
+  const result=simulate(config);if(!result.ok)return {ok:false,error:result.error};
+  try{const metrics=evaluateEconomics(config,result);const checks=constraints.map(c=>{const value=metrics[c.metric];if(typeof value!=='number'||!Number.isFinite(c.limit)||!['min','max'].includes(c.op))throw Error('Invalid constraint');return {...c,value,pass:c.op==='min'?value>=c.limit-1e-8:value<=c.limit+1e-8};});return {ok:true,result,metrics,checks,feasible:checks.every(c=>c.pass)};}catch(e){return {ok:false,error:e.message};}
+}
+async function optimize(config,{objective='margin',variables,constraints=[],grid=7},progress=()=>{}){
+  if(!metricDefs[objective])throw Error('Invalid optimization objective');
+  if(!variables.length||variables.length>4)throw Error('Choose 1–4 variables');
+  if(new Set(variables.map(v=>v.id+'|'+v.key)).size!==variables.length)throw Error('Duplicate variable');
+  variables.forEach(v=>{const spec=availableVariables(config).find(w=>w.id===v.id&&w.key===v.key);if(!spec)throw Error('Unknown variable');finite(v.lower,'Lower bound',spec.min,spec.max);finite(v.upper,'Upper bound',v.lower,spec.max);});
+  const sign=metricDefs[objective][2]==='max'?1:-1,base=assessment(config,constraints),seen=new Set();
+  let best=null,history=[],count=0,feasible=0,rejected=0;
+  const take=async(values)=>{
+    const key=values.map(x=>x.toPrecision(12)).join('|');if(seen.has(key))return;seen.add(key);count++;
+    let c=setVariables(config,variables,values),a=assessment(c,constraints);
+    if(a.ok&&a.feasible&&Number.isFinite(a.metrics[objective])){
+      feasible++;const score=sign*a.metrics[objective];if(!best||score>best.score){best={config:c,assessment:a,values:[...values],score};history.push({evaluation:count,value:a.metrics[objective]});}
+    }else rejected++;
+    if(count%30===0){progress({count,feasible,best:best?.assessment.metrics[objective]});await new Promise(r=>setTimeout(r,0));}
+  };
+  const initial=variables.map(v=>config.nodes.find(n=>n.id===v.id).p[v.key]);
+  if(initial.every((x,i)=>x>=variables[i].lower&&x<=variables[i].upper))await take(initial);
+  const levels=Math.min(grid,variables.length===4?5:9);
+  async function walk(i,arr){if(i===variables.length){await take(arr);return;}const {lower:l,upper:u}=variables[i];for(let k=0;k<levels;k++)await walk(i+1,[...arr,l+(u-l)*k/(levels-1)]);}
+  await walk(0,[]);
+  if(best){let step=variables.map(v=>(v.upper-v.lower)/(levels-1));for(let round=0;round<7;round++){const point=[...best.values];for(let i=0;i<variables.length;i++)for(const sg of [-1,1]){const a=[...point];a[i]=Math.max(variables[i].lower,Math.min(variables[i].upper,a[i]+sg*step[i]));await take(a);}step=step.map(x=>x*.5);}}
+  progress({count,feasible,best:best?.assessment.metrics[objective]});
+  return {base,best,count,feasible,rejected,history,objective,variables,constraints};
+}
+async function sweep(config,variable,lower,upper,points,constraints=[],progress=()=>{}){
+  finite(points,'Points',2,200);if(!Number.isInteger(points))throw Error('Points must be integer');
+  const spec=availableVariables(config).find(v=>v.id===variable.id&&v.key===variable.key);if(!spec)throw Error('Unknown variable');finite(lower,'Lower bound',spec.min,spec.max);finite(upper,'Upper bound',lower,spec.max);
+  const rows=[];for(let i=0;i<points;i++){const x=lower+(upper-lower)*i/(points-1);const a=assessment(setVariables(config,[variable],[x]),constraints);rows.push({x,ok:a.ok,feasible:a.ok&&a.feasible,metrics:a.metrics,error:a.error});if(i%10===0){progress(i+1);await new Promise(r=>setTimeout(r,0));}}return rows;
+}
+
+
+// Browser UI. Engine modules can be imported independently in Node.
+const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const num=(v,d=2)=>v==null||!Number.isFinite(v)?'—':v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:0});
+const currency=v=>v==null?'—':(v<0?'−$':'$')+num(Math.abs(v),0);
+const compact=v=>v==null?'—':Math.abs(v)>=1e6?num(v/1e6,2)+'M':Math.abs(v)>=1000?num(v/1000,1)+'k':num(v,2);
+const pct=v=>v==null?'—':num(v*100,1)+'%';
+const metricFormat=(key,v)=>metricDefs[key]?.[1]==='fraction'||metricDefs[key]?.[1]==='mol/mol'?pct(v):metricDefs[key]?.[1]==='$/yr'?currency(v):num(v,2);
+let config=manufacturing(),currentExample='manufacturing',view='builder',selected=null,connectedFrom=null,panMode=false,viewBox={x:0,y:0,w:960,h:540},undo=[],latest=null,optResult=null,originalConfig=null,sensitivity=null,busy=false,toastTimer,stale=false;
+let objective='margin',variableRows=[],constraints=[],sweepVar='',sweepLo=50,sweepHi=125,sweepPoints=35,sweepMetric='conversion';
+const navItems=[['builder','Flowsheet'],['results','Simulation results'],['optimization','Optimization'],['economics','Economics'],['sensitivity','Sensitivity'],['docs','Documentation']];
+function resetAnalysis(){
+  if(currentExample==='manufacturing'){objective='margin';variableRows=[{key:'R|T',lower:50,upper:125},{key:'F|flow',lower:500,upper:1800},{key:'SP|fraction',lower:.2,upper:.9}];constraints=[{metric:'purity',op:'min',limit:.85},{metric:'production',op:'min',limit:350}];sweepVar='R|T';sweepLo=50;sweepHi=125;sweepMetric='conversion';}
+  else if(currentExample==='pumping'){objective='cost';variableRows=[{key:'PU|P',lower:200,upper:600},{key:'PI|diameter',lower:.075,upper:.15}];constraints=[{metric:'minDeliveryP',op:'min',limit:200}];sweepVar='PI|diameter';sweepLo=.075;sweepHi=.15;sweepMetric='minDeliveryP';}
+  else if(currentExample==='recovery'){objective='energy';variableRows=[{key:'HX|area',lower:0,upper:40}];constraints=[];sweepVar='HX|area';sweepLo=0;sweepHi=40;sweepMetric='energy';}
+  else {objective='margin';const v=availableVariables(config)[0];variableRows=v?[{key:v.id+'|'+v.key,lower:Math.max(v.min,v.value*.8),upper:Math.min(v.max,Math.max(v.value*1.2,v.value+1))}]:[];constraints=[];sweepVar=variableRows[0]?.key||'';sweepLo=variableRows[0]?.lower??0;sweepHi=variableRows[0]?.upper??1;}
+  optResult=null;originalConfig=null;sensitivity=null;
+}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3200);}
+function changed(){stale=true;latest=null;optResult=null;sensitivity=null;if(view==='builder'){renderCanvas();renderProperties();renderMini();renderStatus();}}
+function remember(){undo.push(copy(config));if(undo.length>40)undo.shift();}
+function setConfig(next,reset=true){config=copy(next);selected=null;connectedFrom=null;undo=[];stale=true;latest=null;if(reset)resetAnalysis();run(false);render();}
+function run(show=true){latest=assessment(config);stale=false;if(show){if(latest.ok)toast('Simulation converged in '+latest.result.iterations+' iteration(s).');else toast(latest.error);}render();}
+function statusHTML(){return latest?.ok?'<span class="status good"><i class="dot"></i>Converged · '+latest.result.iterations+' iterations</span>':latest&&!latest.ok?'<span class="status bad"><i class="dot"></i>Simulation failed</span>':'<span class="status stale"><i class="dot"></i>Run required</span>';}
+function renderStatus(){if($('status'))$('status').innerHTML=statusHTML();}
+function header(title,subtitle,actions=''){return '<div class="page-head"><div><div class="eyebrow">Engineering workspace</div><h1>'+esc(title)+'</h1><p>'+esc(subtitle)+'</p></div><div class="actions">'+actions+'<span id="status">'+statusHTML()+'</span></div></div>';}
+function errorHTML(){return latest&&!latest.ok?'<div class="alert error"><b>Simulation not solved.</b> '+esc(latest.error)+'</div>':'';}
+function btn(label,act,cls=''){return '<button class="btn '+cls+'" data-act="'+act+'">'+label+'</button>';}
+function field(label,value,bind,unit='',type='number',extra=''){return '<label class="field"><span>'+esc(label)+(unit?'<em>'+esc(unit)+'</em>':'')+'</span><input type="'+type+'" '+(type==='number'?'step="any"':'')+' value="'+esc(value)+'" data-bind="'+esc(bind)+'" '+extra+'></label>';}
+function selectField(label,value,bind,options){return '<label class="field"><span>'+esc(label)+'</span><select data-bind="'+esc(bind)+'">'+options.map(([v,t])=>'<option value="'+esc(v)+'" '+(String(value)===String(v)?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>';}
+function table(head,rows){return '<div class="table-wrap"><table><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((x,i)=>'<td'+(i?' class="num"':'')+'>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
+function kpi(label,val,sub){return '<div class="panel kpi"><div class="eyebrow">'+esc(label)+'</div><b>'+esc(val)+'</b><small>'+esc(sub)+'</small></div>';}
+function render(){ $('nav').innerHTML=navItems.map(([v,t])=>'<button data-view="'+v+'" class="'+(view===v?'active':'')+'">'+t+'</button>').join('');$('run').disabled=busy; $('main').innerHTML='<div class="page">'+({builder:renderBuilder,results:renderResults,optimization:renderOptimization,economics:renderEconomics,sensitivity:renderSensitivity,docs:renderDocs}[view])()+'</div>';if(view==='builder'){renderCanvas();renderProperties();renderMini();} }
+const glyph={
+  feed:'<path d="M-24 -17H7L25 0 7 17H-24Z"/><path d="M-18 0H16m-8-6 8 6-8 6" fill="none"/>',
+  product:'<path d="M-24 -17H6l20 17L6 17h-30Z"/><path d="M-16 0h26m-6-6 6 6-6 6" fill="none"/>',
+  purge:'<path d="M-23 -16H9L25 0 9 16h-32Z"/><path d="M-12-5 8 5M-12 5 8-5" fill="none"/>',
+  mixer:'<path d="M-24-23 24 0-24 23Z"/><path d="M-22 0H7" fill="none"/>',
+  splitter:'<path d="M24-23-24 0 24 23Z"/><path d="M-9 0H22" fill="none"/>',
+  pump:'<circle r="23"/><path d="M-13 12V-12L15 0Z"/><path d="M-20 24h40" fill="none"/>',
+  pipe:'<rect x="-27" y="-11" width="54" height="22" rx="3"/><path d="M-22 0h44M-14-11v22M14-11v22" fill="none"/>',
+  heater:'<circle r="24"/><path d="M-19 10 -9-9 0 9 9-9 19 10" fill="none"/>',
+  exchanger:'<circle r="25"/><path d="M-20 10H0V-10H20M-20-10H-6v20H20" fill="none"/>',
+  reactor:'<rect x="-22" y="-25" width="44" height="50" rx="9"/><path d="M0-31V10m-13 3 13-7 13 7M-26-13V13M26-13V13" fill="none"/>',
+  separator:'<rect x="-19" y="-28" width="38" height="56" rx="16"/><path d="M-16-8H16M-16 3H16M-16 14H16" fill="none"/>',
+  recycle:'<circle r="23"/><path d="M-12 1a13 13 0 1 1 4 10M-14 1l-2-12 11 4" fill="none"/>'
+};
+function icon(type){return '<svg viewBox="-35 -35 70 70" aria-hidden="true"><g fill="#e1f3f1" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">'+glyph[type]+'</g></svg>';}
+function renderBuilder(){const sel='<select class="inline-select" id="examples"><option value="manufacturing">Continuous manufacturing</option><option value="pumping">Pumping &amp; piping</option><option value="recovery">Heat recovery</option><option value="custom">Custom flowsheet</option></select>';
+  return header(config.name,'Build your process, inspect equipment and solve material and energy balances.',sel+btn('Reset example','reset')+btn('New blank','blank'))+errorHTML()+
+  '<div class="workspace"><aside class="panel toolbox"><h3>Equipment</h3><div class="hint">Drag or click to add</div>'+Object.entries(definitions).map(([k,d])=>'<button draggable="true" class="tool" data-add="'+k+'">'+icon(k)+esc(d.label)+'</button>').join('')+'</aside><section class="panel workspace-center"><div class="canvas-bar"><div class="actions">'+btn('⌫ Undo','undo','small')+btn('✥ Pan','pan','small '+(panMode?'active-tool':''))+btn('−','zoomout','small')+btn('+','zoomin','small')+btn('Fit','fit','small')+'</div><span class="hint" id="connection-note"></span></div><div class="canvas-wrap" id="canvas-wrap"><svg id="flowsheet" role="img" aria-label="Interactive process flowsheet" class="flowsheet"></svg></div><div class="canvas-footer"><span><kbd>Connect:</kbd> click an output port, then an input port. <kbd>Move:</kbd> drag equipment.</span><span id="zoom-label"></span></div></section><aside class="panel properties" id="properties"></aside></div><div class="footer-strip" id="mini"></div>';
+}
+const portPosition=(n,dir,port)=>{
+  if(n.type==='recycle'&&n.id==='REC')return {x:n.x+(dir==='in'?36:0),y:n.y+(dir==='out'?-42:0)};
+  if(n.type==='splitter'&&n.id==='SP')return {x:n.x+(dir==='out'?(port==='out'?-36:36):0),y:n.y+(dir==='in'?-42:0)};
+  if(n.type==='exchanger')return {x:n.x+(dir==='out'?36:-36),y:n.y+(port==='hot'?-18:18)};
+  if(dir==='out'&&['separator','splitter'].includes(n.type))return {x:n.x+(port==='out'?36:0),y:n.y+(port==='out'?0:35)};
+  return {x:n.x+(dir==='out'?36:-36),y:n.y};
+};
+function renderCanvas(){
+  const svg=$('flowsheet');if(!svg)return; $('examples').value=currentExample;
+  svg.setAttribute('viewBox',viewBox.x+' '+viewBox.y+' '+viewBox.w+' '+viewBox.h);
+  const by=new Map(config.nodes.map(n=>[n.id,n]));
+  const edgeHtml=config.edges.map(e=>{
+    const n=by.get(e.from),m=by.get(e.to);if(!n||!m)return '';const a=portPosition(n,'out',e.out),b=n.type==='recycle'&&m.type==='mixer'?{x:m.x,y:m.y+42}:portPosition(m,'in',e.in);
+    const back=b.x<=a.x, vertical=e.out!=='out'&&n.type!=='exchanger';
+    let path,labelX,labelY;
+    if(n.type==='recycle'&&m.type==='mixer'){const midY=(a.y+b.y)/2;path='M'+a.x+' '+a.y+' V'+midY+' H'+b.x+' V'+b.y;labelX=(a.x+b.x)/2+36;labelY=midY;}
+    else if(n.type==='splitter'&&n.id==='SP'&&e.out==='out'&&m.type==='recycle'){const midX=(a.x+b.x)/2;path='M'+a.x+' '+a.y+' H'+midX+' V'+b.y+' H'+b.x;labelX=midX;labelY=(a.y+b.y)/2-9;}
+    else if(n.type==='separator'&&e.out==='reject'&&m.type==='splitter'&&m.id==='SP'){const midY=(a.y+b.y)/2;path='M'+a.x+' '+a.y+' V'+midY+' H'+b.x+' V'+b.y;labelX=(a.x+b.x)/2+40;labelY=midY;}
+    else if(n.type==='splitter'&&n.id==='SP'&&e.out==='branch'){const mid=(a.x+b.x)/2;path='M'+a.x+' '+a.y+' H'+mid+' V'+b.y+' H'+b.x;labelX=mid;labelY=(a.y+b.y)/2-8;}
+    else if(vertical){const y=a.y+Math.max(24,(b.y-a.y)/2);path='M'+a.x+' '+a.y+' V'+y+' H'+(b.x-16)+' V'+b.y+' H'+b.x;labelX=(a.x+b.x)/2;labelY=y-7;}
+    else if(back){const midY=(a.y+b.y)/2; const left=Math.min(a.x,b.x)-32;path='M'+a.x+' '+a.y+' H'+(a.x+14)+' V'+midY+' H'+left+' V'+b.y+' H'+b.x;labelX=left+42;labelY=midY-7;}
+    else{const mid=(a.x+b.x)/2;path='M'+a.x+' '+a.y+' H'+mid+' V'+b.y+' H'+b.x;labelX=mid;labelY=(a.y+b.y)/2-8;}
+    const chosen=selected?.kind==='edge'&&selected.id===e.id,s=latest?.ok?latest.result.streams[e.id]:null;
+    return '<g class="edge" data-edge="'+esc(e.id)+'"><path d="'+path+'" fill="none" stroke="transparent" stroke-width="17"/><path d="'+path+'" fill="none" stroke="'+(chosen?'#e08b27':n.type==='recycle'?'#159897':'#567a88')+'" stroke-width="'+(chosen?3:2)+'" '+(n.type==='recycle'?'stroke-dasharray="6 4"':'')+' marker-end="url(#arrow)"/><rect x="'+(labelX-(s?33:17))+'" y="'+(labelY-11)+'" width="'+(s?66:34)+'" height="'+(s?27:15)+'" rx="4" fill="#f8fbfc" opacity=".93"/><text x="'+labelX+'" y="'+labelY+'" text-anchor="middle" font-size="10" font-weight="700" fill="#55707d">'+esc(e.id)+'</text>'+(s?'<text x="'+labelX+'" y="'+(labelY+12)+'" font-size="9" text-anchor="middle" fill="#087f85">'+num(s.mass,0)+' kg/h</text>':'')+'</g>';
+  }).join('');
+  const nodeHtml=config.nodes.map(n=>{
+    const d=definitions[n.type];if(!d)return '';const chosen=selected?.kind==='node'&&selected.id===n.id;
+    const phtml=['in','out'].flatMap(dir=>d[dir].map(p=>{
+      const xy=portPosition(n,dir,p),on=connectedFrom?.id===n.id&&connectedFrom?.port===p&&dir==='out';
+      const occupied=config.edges.some(e=>dir==='out'?e.from===n.id&&e.out===p:e.to===n.id&&e.in===p);
+      return '<circle class="port" data-port="'+dir+'" data-node="'+esc(n.id)+'" data-portname="'+esc(p)+'" cx="'+xy.x+'" cy="'+xy.y+'" r="6.2" fill="'+(on?'#e08b27':dir==='in'?'#fff':'#0a9695')+'" stroke="'+(occupied?'#31566a':'#0a9695')+'" stroke-width="1.7"><title>'+esc(n.name+' '+p+' '+dir)+'</title></circle>';
+    })).join('')+(n.type==='mixer'?'<circle class="port" data-port="in" data-node="'+esc(n.id)+'" data-portname="in" cx="'+n.x+'" cy="'+(n.y+42)+'" r="6.2" fill="#fff" stroke="#0a9695" stroke-width="1.7"><title>Recycle inlet</title></circle>':'');
+    return '<g class="node" data-node="'+esc(n.id)+'" transform="translate('+n.x+' '+n.y+')"><rect x="-47" y="-42" width="94" height="84" rx="10" fill="'+(chosen?'#ddf4f0':'#fff')+'" stroke="'+(chosen?'#16a09d':'#d8e4e8')+'" stroke-width="'+(chosen?2:1.2)+'"/><g fill="'+(n.type==='product'?'#c6eee1':n.type==='purge'?'#fae7d4':'#ddf0ee')+'" stroke="#15566a" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'+glyph[n.type]+'</g><text x="0" y="55" text-anchor="middle" font-size="12" fill="#16394d" font-weight="700">'+esc(n.name.length>20?n.name.slice(0,19)+'…':n.name)+'</text><text x="0" y="68" text-anchor="middle" font-size="9" fill="#6e8490">'+esc(n.id)+'</text></g>'+phtml;
+  }).join('');
+  svg.innerHTML='<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c5d5dd"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="strokeWidth" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5 0 10" fill="#567a88"/></marker></defs><rect x="-20000" y="-20000" width="40000" height="40000" fill="url(#grid)"/>'+edgeHtml+nodeHtml+(config.nodes.length?'':'<text x="480" y="270" text-anchor="middle" font-size="15" fill="#617c8a">Drag equipment from the toolbar or click to add.</text>');
+  $('connection-note').textContent=connectedFrom?'Select an inlet port · Esc to cancel':'Click a stream for properties';
+  $('zoom-label').textContent=num(960/viewBox.w*100,0)+'% · '+config.nodes.length+' equipment · '+config.edges.length+' streams';
+}
+const propertyLabels={flow:['Mass flow','kg/h'],T:['Temperature','°C'],P:['Absolute pressure','kPa abs'],eff:['Pump efficiency','0–1'],length:['Pipe length','m'],diameter:['Inside diameter','m'],roughness:['Absolute roughness','m'],viscosity:['Dynamic viscosity','Pa·s'],K:['Minor loss coefficient','—'],elevation:['Elevation change','m'],fraction:['Main outlet fraction','0–1'],area:['Heat transfer area','m²'],U:['Overall U','kW/(m²·K)'],volume:['Reactor volume','m³']};
+const equipmentNotes={feed:'Mass fractions must sum to 1. Edit component properties in Economics → Components.',product:'A product outlet contributes to revenue. Mark it as waste if it is sent to disposal.',mixer:'All connected inlet streams are mixed at mass-weighted sensible enthalpy and the lowest inlet pressure.',splitter:'Main outlet (right) receives this fraction. Branch (bottom) receives the remainder; both have the same composition.',pump:'Ideal incompressible pressure rise; shaft power = flow × pressure rise / efficiency. Neglects fluid temperature rise.',pipe:'Darcy–Weisbach, transition interpolation, minor losses and elevation. Pressure is absolute; nonpositive outlet pressure is invalid.',heater:'An imposed outlet temperature determines required heating or cooling duty.',exchanger:'Counter-current effectiveness–NTU; separate hot and cold ports. No environmental losses or pressure drop.',reactor:'Isothermal, constant-density first-order parallel reactions with one common reactant. Stoichiometry must conserve mass.',separator:'Component recovery fractions to main outlet (right); remainder leaves bottom outlet.',recycle:'Tear stream with damped fixed-point convergence. Connect from recycle branch back to a mixer.',purge:'Final waste outlet. To control purge rate, use a splitter upstream.'};
+function streamRows(s){return [['Mass flow',num(s.mass,2)+' kg/h'],['Molar flow',num(s.molar,3)+' kmol/h'],['Temperature',num(s.T,2)+' °C'],['Pressure',num(s.P,2)+' kPa abs'],['Density',num(s.density,2)+' kg/m³'],['Specific heat',num(s.cp,3)+' kJ/(kg·K)'],['Sensible enthalpy flow',num(s.H,3)+' kW'],...config.components.map((c,i)=>[c.name,num(s.m[i],3)+' kg/h · '+pct(s.fractions[i])])].map(([k,v])=>'<div><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('');}
+function renderProperties(){
+  if(!$('properties'))return;
+  if(!selected){$('properties').innerHTML='<h3>Properties</h3><div class="empty" style="padding:25px 10px">Select equipment or a stream to inspect or edit its specifications.</div><p class="props-text">Process controls</p>'+field('Recycle relative tolerance',config.solver.tolerance,'solver.tolerance')+field('Maximum iterations',config.solver.maxIterations,'solver.maxIterations')+field('Relaxation factor',config.solver.relax,'solver.relax','0–1')+'<hr class="divider"><div class="hint">Model basis: steady-state liquid; constant component densities and heat capacities. Recycle closure is iterative.</div>';return;}
+  if(selected.kind==='edge'){
+    const e=config.edges.find(q=>q.id===selected.id);if(!e){selected=null;renderProperties();return;}
+    const s=latest?.ok?latest.result.streams[e.id]:null;
+    $('properties').innerHTML='<h3>Material stream</h3><div class="props-title"><strong>'+esc(e.id)+'</strong>'+btn('Delete','delete','small danger')+'</div><p class="hint">'+esc(config.nodes.find(n=>n.id===e.from)?.name+' → '+config.nodes.find(n=>n.id===e.to)?.name)+'</p>'+(s?'<div class="props-rows">'+streamRows(s)+'</div>':'<div class="empty" style="padding:22px 8px">Run the simulation to calculate this stream.</div>');return;
+  }
+  const n=config.nodes.find(v=>v.id===selected.id);if(!n){selected=null;renderProperties();return;}const p=n.p;
+  let content='<h3>Equipment properties</h3><div class="props-title"><div><strong>'+esc(n.name)+'</strong><small>'+esc(definitions[n.type].label)+' · '+esc(n.id)+'</small></div>'+btn('Delete','delete','small danger')+'</div>'+field('Equipment name',n.name,'name','','text');
+  for(const [k,v] of Object.entries(p)){if(propertyLabels[k]&&typeof v==='number'){const [l,u]=propertyLabels[k];content+=field(l,v,'node.'+k,u);}}
+  if(n.type==='product')content+=selectField('Outlet category',p.role,'node.role',[['product','Saleable product'],['waste','Waste disposal']]);
+  if(n.type==='feed'||n.type==='separator'){const key=n.type==='feed'?'fractions':'recoveries';content+='<div class="subheading">'+(key==='fractions'?'Mass fractions':'Main outlet recovery')+'</div>'+config.components.map((c,i)=>field(c.name,p[key][i],'node.'+key+'.'+i,'0–1')).join('');if(key==='fractions')content+='<div class="hint">Total = '+num(sum(p[key]),4)+'</div>';}
+  if(n.type==='reactor'){
+    content+=selectField('Common reactant',p.reactant,'node.reactant',config.components.map((c,i)=>[i,c.name]));
+    content+='<div class="subheading">Parallel first-order reactions</div>';
+    content+=p.reactions.map((r,j)=>'<div class="reaction">'+field('Reaction name',r.name,'node.reactions.'+j+'.name','','text')+field('Reference rate constant',r.kRef,'node.reactions.'+j+'.kRef','h⁻¹')+field('Reference temperature',r.Tref,'node.reactions.'+j+'.Tref','°C')+field('Activation energy',r.E,'node.reactions.'+j+'.E','kJ/mol')+field('Reaction enthalpy',r.dH,'node.reactions.'+j+'.dH','kJ/mol')+'<span class="hint">Stoichiometric coefficients (reactant −1)</span>'+config.components.map((c,i)=>field(c.name,r.nu[i],'node.reactions.'+j+'.nu.'+i)).join('')+'<button class="btn small danger" data-remove-reaction="'+j+'">Remove reaction</button></div>').join('')+btn('+ Add reaction','addreaction','small');
+  }
+  content+='<div class="callout">'+esc(equipmentNotes[n.type])+'</div>';
+  const r=latest?.ok?latest.result.equipment[n.id]:null;if(r){content+='<div class="subheading">Calculated performance</div><div class="props-rows">'+[['Heating / cooling',num(r.heat,3)+' kW'],['Electrical power',num(r.power,3)+' kW'],...Object.entries(r.metrics).filter(([k,v])=>typeof v==='number').map(([k,v])=>[k,num(v,4)])].map(([k,v])=>'<div><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>').join('')+'</div>';}
+  $('properties').innerHTML=content;
+}
+function renderMini(){const m=latest?.ok?latest.metrics:null;const vals=[['Target production',m?num(m.production,1):'—','kg/h'],['Target purity',m?pct(m.purity):'—','mass basis'],['Utility load',m?num(m.energy,2):'—','kW'],['Annual contribution',m?currency(m.margin):'—','USD / year'],['Mass closure',m?num(latest.result.residuals.mass,5):'—','kg/h']];$('mini').innerHTML=vals.map(([l,v,u])=>'<div class="panel mini"><small>'+l+'</small><b>'+esc(v)+' <span>'+esc(u)+'</span></b></div>').join('');}
+function svgPoint(e){const svg=$('flowsheet');if(!svg)return null;const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse());}
+let drag=null;
+function pointerDown(e){
+  const svg=e.target.closest('#flowsheet');if(!svg||e.button!==0||busy)return;
+  const port=e.target.closest('[data-port]'),node=e.target.closest('.node'),edge=e.target.closest('.edge');
+  if(port&&!panMode){const id=port.dataset.node,p=port.dataset.portname,dir=port.dataset.port;
+    if(dir==='out'){if(config.edges.some(e=>e.from===id&&e.out===p)){toast('This outlet already has a stream. Delete it first or use a splitter.');return;}connectedFrom={id,port:p};selected={kind:'node',id};}
+    else if(connectedFrom){const to=config.nodes.find(n=>n.id===id);if(id===connectedFrom.id){toast('Connect to a different equipment item.');return;}if(!definitions[to.type].multiple&&config.edges.some(e=>e.to===id&&e.in===p)){toast('This inlet already has a stream.');return;}remember();const streamId=uniqueId('S',config.edges);config.edges.push(connect(streamId,connectedFrom.id,id,connectedFrom.port,p));connectedFrom=null;selected={kind:'edge',id:streamId};changed();}
+    else toast('First click an output port (filled circle).');renderCanvas();renderProperties();return;
+  }
+  if(panMode||(!node&&!edge&&e.shiftKey)){const p=svgPoint(e);drag={kind:'pan',x:e.clientX,y:e.clientY,previous:{...viewBox},scale:viewBox.w/svg.getBoundingClientRect().width};e.preventDefault();return;}
+  if(node){selected={kind:'node',id:node.dataset.node};connectedFrom=null;const n=config.nodes.find(n=>n.id===selected.id),p=svgPoint(e);drag={kind:'node',id:n.id,dx:p.x-n.x,dy:p.y-n.y,backup:copy(config),moved:false};renderCanvas();renderProperties();e.preventDefault();}
+  else if(edge){selected={kind:'edge',id:edge.dataset.edge};connectedFrom=null;renderCanvas();renderProperties();}
+  else {selected=null;connectedFrom=null;renderCanvas();renderProperties();}
+}
+function pointerMove(e){if(!drag)return;if(drag.kind==='pan'){viewBox.x=drag.previous.x-(e.clientX-drag.x)*drag.scale;viewBox.y=drag.previous.y-(e.clientY-drag.y)*drag.scale;renderCanvas();}
+  else {const pt=svgPoint(e),n=config.nodes.find(n=>n.id===drag.id);if(!pt||!n)return;const x=Math.round((pt.x-drag.dx)/5)*5,y=Math.round((pt.y-drag.dy)/5)*5;if(Math.abs(x-n.x)+Math.abs(y-n.y)>0){drag.moved=true;n.x=x;n.y=y;renderCanvas();}}}
+function pointerUp(){if(drag?.kind==='node'&&drag.moved){undo.push(drag.backup);if(undo.length>40)undo.shift();}drag=null;}
+function uniqueId(prefix,arr){let i=1;while(arr.some(n=>n.id===prefix+i))i++;return prefix+i;}
+function addNode(type,point){if(!definitions[type])return;remember();const id=uniqueId(type==='separator'?'SEP':type==='splitter'?'SP':type==='recycle'?'REC':type==='exchanger'?'HX':type==='reactor'?'R':type==='pump'?'PU':type==='pipe'?'PI':type==='heater'?'H':type==='mixer'?'M':type==='feed'?'F':type==='purge'?'W':'P',config.nodes);const x=point?.x??(viewBox.x+viewBox.w*.45+(config.nodes.length%3)*30),y=point?.y??(viewBox.y+viewBox.h*.45+(config.nodes.length%4)*30);const node=makeNode(id,type,definitions[type].label,x,y);if(type==='feed')node.p.fractions=config.components.map((_,i)=>i===0?1:0);if(type==='separator')node.p.recoveries=config.components.map(()=>.5);if(type==='reactor'){node.p.reactions=[];node.p.reactant=0;}config.nodes.push(node);selected={kind:'node',id};changed();}
+function fit(){if(!config.nodes.length){viewBox={x:0,y:0,w:960,h:540};return;}const xlo=Math.min(...config.nodes.map(n=>n.x))-95,xhi=Math.max(...config.nodes.map(n=>n.x))+95,ylo=Math.min(...config.nodes.map(n=>n.y))-100,yhi=Math.max(...config.nodes.map(n=>n.y))+100;const w=Math.max(480,xhi-xlo,(yhi-ylo)*960/540),h=w*540/960;viewBox={x:(xlo+xhi-w)/2,y:(ylo+yhi-h)/2,w,h};}
+function zoom(f){const w=Math.max(250,Math.min(4000,viewBox.w*f)),h=w*540/960;viewBox={x:viewBox.x+(viewBox.w-w)/2,y:viewBox.y+(viewBox.h-h)/2,w,h};renderCanvas();}
+function chart(rows,key,label,xlabel,xkey='x'){
+  const W=680,H=250,M={l:72,r:24,t:20,b:49};
+  const valid=rows.filter(r=>Number.isFinite(r[xkey])&&Number.isFinite(key==='value'?r.value:r.metrics?.[key]));
+  if(!valid.length)return '<div class="empty">No converged data points to plot.</div>';
+  const value=r=>key==='value'?r.value:r.metrics[key],xs=valid.map(r=>r[xkey]),ys=valid.map(value),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys),dx=xmax-xmin||1,dy=ymax-ymin||Math.max(Math.abs(ymax)*.1,1);
+  const X=x=>M.l+(x-xmin)/dx*(W-M.l-M.r),Y=y=>H-M.b-(y-ymin)/dy*(H-M.t-M.b);
+  const ticks=Array.from({length:5},(_,i)=>{const y=ymin+dy*i/4,x=xmin+dx*i/4;return '<line x1="'+M.l+'" y1="'+Y(y)+'" x2="'+(W-M.r)+'" y2="'+Y(y)+'" stroke="#dce6eb"/><text x="'+(M.l-9)+'" y="'+(Y(y)+4)+'" font-size="10" text-anchor="end" fill="#607785">'+esc(key==='value'?compact(y):metricFormat(key,y))+'</text><text x="'+X(x)+'" y="'+(H-M.b+19)+'" font-size="10" text-anchor="middle" fill="#607785">'+num(x,3)+'</text>';}).join('');
+  let lines='',previous=null;for(const r of rows){if(!valid.includes(r)){previous=null;continue;}if(previous){lines+='<line x1="'+X(previous[xkey])+'" y1="'+Y(value(previous))+'" x2="'+X(r[xkey])+'" y2="'+Y(value(r))+'" stroke="'+(r.feasible===false||previous.feasible===false?'#d08d44':'#0b8c89')+'" stroke-width="2.3" '+(r.feasible===false||previous.feasible===false?'stroke-dasharray="5 3"':'')+'/>';}previous=r;}
+  const points=valid.map(r=>'<circle cx="'+X(r[xkey])+'" cy="'+Y(value(r))+'" r="3.5" fill="'+(r.feasible===false?'#d08d44':'#0b8c89')+'"><title>'+esc(xlabel+': '+num(r[xkey],4)+' · '+label+': '+num(value(r),4)+(r.feasible===false?' · Infeasible':''))+'</title></circle>').join('');
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(label+' against '+xlabel)+'">'+ticks+'<path d="M'+M.l+' '+M.t+' V'+(H-M.b)+' H'+(W-M.r)+'" stroke="#a9bec7" stroke-width="1.2" fill="none"/>'+lines+points+'<text x="'+((W-M.r+M.l)/2)+'" y="'+(H-6)+'" text-anchor="middle" fill="#607785" font-size="11" font-weight="600">'+esc(xlabel)+'</text></svg>';
+}
+function emptyResults(){return errorHTML()+'<div class="panel section"><div class="empty"><h2>Run the process model</h2><p>Simulation results are calculated only after all connected equipment and specifications are valid.</p>'+btn('Run simulation','simulate','primary')+'</div></div>';}
+function metricCards(m){return '<div class="cards">'+kpi('Target production',num(m.production,2)+' kg/h','Target component in saleable streams')+kpi('Target purity',pct(m.purity),'Mass fraction across product outlets')+kpi('Overall conversion',pct(m.conversion),'Fresh reactant consumed across process')+kpi('Contribution margin',currency(m.margin),'Per year · modeled costs only')+'</div>';}
+function residualTable(r){return table(['Balance','Residual','Unit'],[['Total mass',num(r.residuals.mass,8),'kg/h'],...config.components.map((c,i)=>['Component '+esc(c.name),num(r.residuals.components[i],8),'kg/h']),['Sensible + reaction heat',num(r.residuals.energy,8),'kW']]);}
+function bars(rows){const max=Math.max(...rows.map(r=>Math.abs(r[1])),1);return rows.map(([l,v,fmt])=>'<div class="bar-row"><span>'+esc(l)+'</span><div class="bar-track"><div class="bar-fill" style="width:'+Math.abs(v)/max*100+'%"></div></div><b>'+esc(fmt?fmt(v):num(v,2))+'</b></div>').join('');}
+function renderResults(){
+  let h=header('Simulation results','Review stream properties, equipment performance and convergence.',btn('Export streams','csvstreams')+btn('Export equipment','csvequipment')+btn('Print summary','print'));
+  if(!latest?.ok)return h+emptyResults();const r=latest.result,m=latest.metrics;
+  h+=metricCards(m)+'<div class="content-grid equal"><div class="panel section"><div class="section-head"><h2>Utility demand</h2><span class="badge">kW</span></div>'+bars([['Electrical',m.electric],['Heating',m.heating],['Cooling',m.cooling]])+'<div class="hint">Heating and cooling magnitudes are counted separately; thermal duty is not converted to primary energy.</div></div><div class="panel section"><h2>Balance closure</h2>'+residualTable(r)+'</div></div>';
+  h+='<div class="panel section"><div class="section-head"><h2>Material streams</h2><span class="badge">'+config.edges.length+' streams</span></div>'+table(['Stream','From → to','kg/h','kmol/h','°C','kPa abs','kg/m³','Cp kJ/kg K','H kW',...config.components.map(c=>c.name+' kg/h')],config.edges.map(e=>{let s=r.streams[e.id];return [esc(e.id),esc(config.nodes.find(n=>n.id===e.from).name+' → '+config.nodes.find(n=>n.id===e.to).name),num(s.mass),num(s.molar,3),num(s.T),num(s.P),num(s.density),num(s.cp,3),num(s.H,3),...s.m.map(x=>num(x,3))];}))+'</div>';
+  h+='<div class="panel section"><h2>Equipment performance</h2>'+table(['Equipment','Heating + / cooling − (kW)','Shaft power (kW)','Key calculated values'],config.nodes.map(n=>{let q=r.equipment[n.id];return [esc(n.name),num(q.heat,3),num(q.power,3),esc(Object.entries(q.metrics).filter(([,v])=>typeof v==='number').map(([k,v])=>k+': '+num(v,4)).join(' · ')||'—')];}))+'</div>';
+  h+='<div class="content-grid equal"><div class="panel section"><h2>Recycle convergence</h2>'+chart(r.history.map((x,i)=>({x:i+1,value:Math.log10(Math.max(x,1e-14)),feasible:true})),'value','log10(relative residual)','Iteration')+'<div class="hint">Final relative tear-stream residual: '+r.history.at(-1).toExponential(2)+'</div></div><div class="panel section"><h2>Process performance</h2>'+table(['Measure','Value'],[['First CSTR conversion',pct(m.singlePass)],['Net target molar yield',pct(m.yield)],['Overall reactant conversion',pct(m.conversion)],['Saleable stream mass',num(m.productMass)+' kg/h'],['Fresh feed mass',num(m.massIn)+' kg/h'],['Waste mass',num(m.wasteRate)+' kg/h'],['Min. delivery pressure',num(m.minDeliveryP)+' kPa abs']])+'<p class="hint">Yield is net target moles in saleable product over fresh selected reactant moles; may exceed 100% for other stoichiometries. First CSTR conversion is not overall conversion.</p></div></div>';
+  return h+'<div class="panel section"><h2>Assumptions &amp; limitations</h2>'+assumptions+'</div>';
+}
+function variableOptions(key){return availableVariables(config).map(v=>'<option value="'+esc(v.id+'|'+v.key)+'" '+(v.id+'|'+v.key===key?'selected':'')+'>'+esc(v.label+' ['+v.unit+']')+'</option>').join('');}
+function variableFrom(key){const [id,k]=key.split('|');return availableVariables(config).find(v=>v.id===id&&v.key===k);}
+function optsMetric(key){return Object.entries(metricDefs).map(([k,[l,u]])=>'<option value="'+k+'" '+(key===k?'selected':'')+'>'+esc(l+' ('+u+')')+'</option>').join('');}
+function optimizationBody(){
+  const obj=optResult;if(!obj)return '<div class="empty"><h2>Find better operating conditions</h2><p>Set bounds and constraints, then search the process model for the best feasible candidate.</p></div>';
+  if(!obj.best)return '<div class="alert error"><b>No feasible solution found.</b> Tested '+obj.count+' candidates; '+obj.rejected+' were infeasible or failed. Try relaxing constraints or changing bounds.</div>';
+  const m=obj.best.assessment.metrics,b=obj.base.metrics,best=obj.best,delta=b?m[obj.objective]-b[obj.objective]:null;
+  const measureKeys=['margin','production','yield','purity','conversion','energy','electric','heating','cooling','cost','wasteRate','carbon','maxP','minDeliveryP'];
+  let h='<div class="alert good"><b>Best feasible candidate found</b> · '+obj.feasible+' of '+obj.count+' evaluations satisfied constraints. This is an approximate bounded search, not proof of global optimality.</div><div class="cards">'+kpi('Optimized objective',metricFormat(obj.objective,m[obj.objective]),metricDefs[obj.objective][0])+kpi('Objective change',delta==null?'—':(delta>=0?'+':'')+metricFormat(obj.objective,delta),b&&b[obj.objective]!==0?'Relative: '+pct(delta/Math.abs(b[obj.objective])):'Baseline unavailable or zero')+kpi('Feasible candidates',num(obj.feasible,0)+' / '+obj.count,'Failed models rejected')+kpi('Best constraint status','Satisfied','All configured bounds and constraints')+'</div>';
+  h+='<div class="content-grid equal"><div class="panel section"><h2>Operating conditions</h2>'+table(['Variable','Original','Optimized'],obj.variables.map((v,i)=>[esc(v.label),num(obj.baseConfig.nodes.find(n=>n.id===v.id).p[v.key],4)+' '+esc(v.unit),'<strong>'+num(best.values[i],4)+' '+esc(v.unit)+'</strong>']))+'</div><div class="panel section"><h2>Constraint checks</h2>'+(best.assessment.checks.length?table(['Constraint','Limit','Best','Status'],best.assessment.checks.map(c=>[esc(metricDefs[c.metric][0]),(c.op==='min'?'≥ ':'≤ ')+metricFormat(c.metric,c.limit),metricFormat(c.metric,c.value),'<span class="'+(c.pass?'pass':'fail')+'">'+(c.pass?'Pass':'Fail')+'</span>'])):'<p class="muted">No additional constraints configured.</p>')+'</div></div>';
+  h+='<div class="panel section"><h2>Performance comparison</h2>'+table(['Measure','Original','Optimized','Absolute change','% change'],measureKeys.map(k=>{const x=b?.[k],y=m[k],diff=x==null?null:y-x;return [esc(metricDefs[k][0]),metricFormat(k,x),'<strong>'+metricFormat(k,y)+'</strong>',diff==null?'—':(diff>0?'+':'')+metricFormat(k,diff),x?((diff>0?'+':'')+pct(diff/Math.abs(x))):'—'];}))+'</div>';
+  h+='<div class="panel section"><h2>Best-so-far optimization history</h2>'+chart(obj.history.map(r=>({...r,feasible:true})),'value',metricDefs[obj.objective][0],'Evaluation','evaluation')+'<div class="opt-action"><div class="actions">'+btn('Apply optimized conditions','applyopt','primary')+btn('Restore original','restoreopt')+'</div>'+btn('Export comparison CSV','csvopt')+'</div></div>';
+  return h;
+}
+function renderOptimization(){
+  const available=availableVariables(config);
+  const invalid=variableRows.filter(r=>!variableFrom(r.key));if(invalid.length)variableRows=variableRows.filter(r=>variableFrom(r.key));
+  const h=header('Process optimization','Search real solved operating conditions within engineering bounds.');
+  const objectiveOptions=['margin','production','yield','cost','energy','wasteRate','carbon'].map(k=>[k,metricDefs[k][0]+' · '+(metricDefs[k][2]==='max'?'maximize':'minimize')]);
+  return h+'<div class="content-grid equal"><div class="panel section"><h2>Objective &amp; variables</h2>'+selectField('Optimization objective',objective,'objective',objectiveOptions)+'<div class="subheading">Adjustable operating variables (1–4)</div><div class="var-row form-head"><span>Variable [unit]</span><span>Lower</span><span>Upper</span><span></span></div>'+variableRows.map((r,i)=>'<div class="var-row"><select data-bind="var.'+i+'.key">'+variableOptions(r.key)+'</select><input type="number" step="any" data-bind="var.'+i+'.lower" value="'+esc(r.lower)+'" aria-label="Lower bound"><input type="number" step="any" data-bind="var.'+i+'.upper" value="'+esc(r.upper)+'" aria-label="Upper bound"><button class="x-btn" data-delvar="'+i+'" aria-label="Remove variable">×</button></div>').join('')+btn('+ Add variable','addvar','small')+'<div class="callout">Deterministic grid search followed by bounded local refinement. Every candidate is simulated; infeasible or unconverged candidates are excluded.</div></div><div class="panel section"><h2>Operating constraints</h2><p class="hint">Fractions are entered as decimals (e.g. 0.85 for 85%).</p><div class="constraint-row form-head"><span>Metric</span><span>Condition</span><span>Limit</span><span></span></div>'+constraints.map((r,i)=>'<div class="constraint-row"><select data-bind="constraint.'+i+'.metric">'+optsMetric(r.metric)+'</select><select data-bind="constraint.'+i+'.op"><option value="min" '+(r.op==='min'?'selected':'')+'>≥ min</option><option value="max" '+(r.op==='max'?'selected':'')+'>≤ max</option></select><input type="number" step="any" data-bind="constraint.'+i+'.limit" value="'+esc(r.limit)+'" aria-label="Constraint limit"><button class="x-btn" data-delcon="'+i+'" aria-label="Remove constraint">×</button></div>').join('')+btn('+ Add constraint','addcon','small')+'<div class="opt-action">'+btn(busy?'Searching…':'▶ Run optimization','optimize','primary')+'<span class="hint">Up to 4 variables</span></div><div id="opt-progress"></div></div></div><div id="opt-output">'+optimizationBody()+'</div>';
+}
+function renderEconomics(){
+  const e=config.economics,m=latest?.ok?latest.metrics:null;
+  let h=header('Economics & sustainability','Editable cost and emissions assumptions. All estimates are derived from the current simulation.',btn('Run simulation','simulate','primary'));
+  if(m)h+='<div class="cards">'+kpi('Annual revenue',currency(m.revenue),'Saleable component prices × production')+kpi('Annual modeled expenses',currency(m.cost),'Feed, utility and disposal only')+kpi('Annual contribution',currency(m.margin),'Revenue less modeled expenses')+kpi('Utility-related emissions',num(m.carbon/1000,2)+' t','CO₂e/year · assumed factors')+'</div>';
+  h+='<div class="content-grid equal"><div class="panel section"><h2>Annual cost breakdown</h2>'+(m?bars([['Raw materials',m.raw,currency],['Utility expense',m.utility,currency],['Waste disposal',m.disposal,currency]])+'<hr class="divider">'+table(['Measure','Annual'],[['Revenue',currency(m.revenue)],['Modeled operating expenses',currency(m.cost)],['Contribution margin',currency(m.margin)],['Capital input',currency(m.capital)],['Simple capital / contribution',m.payback==null?'—':num(m.payback,2)+' years']]):'<div class="empty">Run the simulation to calculate economics.</div>')+'<p class="hint">Contribution margin is not full net profit. Labor, tax, maintenance, overhead, depreciation, financing and fixed costs are excluded. Simple payback is illustrative, not a discounted investment analysis.</p></div><div class="panel section"><h2>Environmental metrics</h2>'+(m?table(['Measure','Value'],[['Utility load',num(m.energy)+' kW'],['Utility intensity',num(m.energyIntensity,4)+' kWh/kg target'],['Material utilization',pct(m.utilization)],['Waste generated',num(m.wasteRate)+' kg/h'],['Waste intensity',num(m.wasteIntensity,4)+' kg/kg target'],['Utility-related CO₂e',num(m.carbon)+' kg/yr']]):'<div class="empty">Run the simulation to calculate environmental metrics.</div>')+'<p class="hint">Utility-related emissions only; excludes raw material embodied emissions, direct chemical emissions, construction and end-of-life impacts.</p></div></div>';
+  const econFields=[['Annual operating hours','hours','h/yr'],['Electricity','electricity','$/kWh'],['Heating utility','heating','$/kWh thermal'],['Cooling utility','cooling','$/kWh thermal'],['Waste disposal','waste','$/kg'],['Optional capital investment','capital','$'],['Electrical emissions','electricCO2','kg CO₂e/kWh'],['Heating emissions','heatCO2','kg CO₂e/kWh thermal'],['Cooling emissions','coolCO2','kg CO₂e/kWh thermal']];
+  h+='<div class="panel section"><h2>Economic &amp; emissions assumptions</h2><div class="form-grid">'+econFields.map(([l,k,u])=>field(l,e[k],'econ.'+k,u)).join('')+selectField('Target product component',e.productIndex,'econ.productIndex',config.components.map((c,i)=>[i,c.name]))+selectField('Reference reactant component',e.reactantIndex,'econ.reactantIndex',config.components.map((c,i)=>[i,c.name]))+'</div><div class="hint" style="margin-top:12px">Changes invalidate the previous simulation until it is run again. Prices and factors are illustrative, not live market data.</div></div>';
+  h+='<div class="panel section"><div class="section-head"><h2>Components &amp; material prices</h2>'+btn('+ Add component','addcomponent','small')+'</div><p class="hint">Edit component names and constant liquid properties. Molecular weights must make the entered stoichiometry mass balanced. New components start at zero feed fraction and zero recovery.</p>'+table(['Component','MW kg/kmol','Cp kJ/kg K','Density kg/m³','Raw material $/kg','Product $/kg'],config.components.map((c,i)=>['<input type="text" data-bind="comp.'+i+'.name" value="'+esc(c.name)+'" aria-label="Component name">',...['mw','cp','density'].map(k=>'<input type="number" step="any" data-bind="comp.'+i+'.'+k+'" value="'+esc(c[k])+'" aria-label="'+k+'">'),...['rawPrices','productPrices'].map(k=>'<input type="number" step="any" data-bind="econ.'+k+'.'+i+'" value="'+esc(e[k][i])+'" aria-label="'+k+'">')]))+'</div>';
+  return h;
+}
+function renderSensitivity(){
+  if(!variableFrom(sweepVar))sweepVar=availableVariables(config)[0]?availableVariables(config)[0].id+'|'+availableVariables(config)[0].key:'';
+  const rows=sensitivity?.rows,sv=sensitivity?.variable;
+  return header('Sensitivity analysis','Sweep one operating variable; compare outputs from fully solved process conditions.')+
+  '<div class="panel section"><div class="form-grid">'+selectField('Independent variable',sweepVar,'sweepVar',availableVariables(config).map(v=>[v.id+'|'+v.key,v.label+' ['+v.unit+']']))+field('Lower bound',sweepLo,'sweepLo')+field('Upper bound',sweepHi,'sweepHi')+field('Number of samples',sweepPoints,'sweepPoints')+selectField('Dependent metric',sweepMetric,'sweepMetric',Object.entries(metricDefs).map(([k,[l,u]])=>[k,l+' ('+u+')']))+'</div><div class="opt-action">'+btn(busy?'Evaluating…':'▶ Run sensitivity sweep','sweep','primary')+'<span class="hint">Uses constraints configured in Optimization. Each point solves the model.</span></div><div id="sweep-progress"></div></div>'+
+  (rows?'<div class="panel section"><div class="section-head"><div><h2>'+esc(metricDefs[sweepMetric][0])+' vs. '+esc(sv.label)+'</h2><p>'+rows.filter(r=>r.feasible).length+' feasible · '+rows.filter(r=>!r.ok).length+' failed solves of '+rows.length+'</p></div>'+btn('Export CSV','csvsweep')+'</div>'+chart(rows,sweepMetric,metricDefs[sweepMetric][0],sv.label+' ('+sv.unit+')')+'<div class="legend"><span><i style="background:#0b8c89"></i>Feasible</span><span><i style="background:#d08d44"></i>Constraint violated</span><span>Missing point = failed simulation</span></div>'+table(['Independent variable','Metric value','Feasibility'],rows.map(r=>[num(r.x,4),r.ok?metricFormat(sweepMetric,r.metrics[sweepMetric]):'—',r.feasible?'<span class="pass">Feasible</span>':r.ok?'<span class="fail">Constraint violated</span>':'<span class="fail">'+esc(r.error)+'</span>']))+'</div>':'<div class="panel section"><div class="empty"><h2>Explore operating tradeoffs</h2><p>Run a sweep to calculate the response curve and identify feasible operating regions.</p></div></div>');
+}
+const assumptions='<p class="hint">Steady-state, single liquid phase; additive component volumes, constant densities and sensible heat capacities. Reference temperature 25 °C. No vapor-liquid equilibrium, rigorous thermodynamics, dynamic control, pressure-dependent kinetics, phase changes, multiphase hydraulics or detailed equipment sizing. All economic and emissions estimates are illustrative. Not certified industrial design or equipment-control software.</p>';
+function renderDocs(){
+  return header('Model documentation','Transparent equations and assumptions for preliminary process analysis.')+'<div class="alert">Engineering prototype for educational and preliminary investigation. Verify against property data, equipment curves, safety constraints, detailed simulation and qualified engineering review before real-world decisions.</div><div class="doc-grid">'+[
+  ['Material stream','Flow is entered in kg/h. Component molar flow is mass flow divided by molecular weight. Additive liquid volumes set mixture density; mass-weighted heat capacities set sensible heat flow.','Q = Σ(mᵢ/ρᵢ); H = Σ(mᵢCpᵢ)(T−25)/3600'],
+  ['Mixer, split & separator','Mixer conserves component mass and sensible energy, with outlet pressure equal to the lowest nonzero inlet pressure. Splitter applies the same fraction to each component; a component recovery separator applies user-defined individual fractions.','mᵢ,out = fᵢ mᵢ,in ; reject = (1−fᵢ)mᵢ,in'],
+  ['Pumping & piping','Pump power uses liquid volumetric flow, pressure rise and efficiency; mechanical power is accounted separately from sensible thermal energy. Pipe losses use Swamee–Jain turbulent correlation, 64/Re for laminar flow, interpolation for transition, minor losses and elevation.','Pshaft = Q ΔP/η ; ΔP = ρv²(fL/D + K)/2 + ρgΔz'],
+  ['Heat exchanger','Countercurrent effectiveness–NTU model for single-phase sensible heat transfer. U is supplied; both capacity rates derive from stream flows. The exchanger carries no external utility duty and has zero specified pressure loss.','NTU = UA/Cmin ; ε = (1−e^(−NTU(1−Cr)))/(1−Cr e^(−NTU(1−Cr)))'],
+  ['First-order CSTR','Isothermal, parallel first-order reactions with a shared reactant. Feed volumetric flow sets residence time, with constant property approximation; one mole reactant consumed per extent. Mass-balanced stoichiometry is required. Heat of reaction is at the reference state.','k(T)=kref exp[−Ea/R(1/T−1/Tref)] ; X=kΣτ/(1+kΣτ)'],
+  ['Recycle and solver','Topologically sort after cutting outgoing recycle edges. Iterate tear composition, sensible enthalpy and pressure using damped substitution until relative residual is below tolerance. A missing input, unsupported cycle or failed solve is never reported as valid.','xₙ₊₁ = (1−α)xₙ + αF(xₙ)'],
+  ['Optimization & sensitivity','Bounded grid samples followed by coordinate refinement around the best feasible result. Constraints evaluate calculated process metrics, not arbitrary scores. Failed and infeasible models are rejected. Sensitivity repeatedly solves an evenly spaced sweep.','best feasible = arg max/min f(x) over evaluated candidates'],
+  ['Economics & sustainability','Annual contribution = modeled saleable revenue − feed costs − purchased utility costs − waste disposal. Utility-related CO₂e = utility demand × editable emission factors × annual hours. Thermal duties and electrical demands are summed by magnitude, not primary energy.','Margin = Hyr (Σ sales − Σ feed − utility − disposal)']
+  ].map(([title,desc,formula])=>'<div class="panel section"><div class="eyebrow">Engineering model</div><h2>'+esc(title)+'</h2><p>'+esc(desc)+'</p><span class="formula">'+esc(formula)+'</span></div>').join('')+'</div><div class="panel section" style="margin-top:14px"><h2>Using the application</h2><ol><li>Load a built-in process or create a blank flowsheet; drag equipment onto the grid.</li><li>Connect every outlet to an inlet. Mixers may accept multiple streams; recycle elements break feedback cycles.</li><li>Edit equipment, component properties and assumptions. Run the simulation and review residuals.</li><li>Configure variables and constraints in Optimization; compare and apply a feasible candidate.</li><li>Use Sensitivity for model-derived tradeoff curves; export CSV or JSON and print results.</li></ol>'+assumptions+'</div>';
+}
+function setDeep(obj,path,val){for(let i=0;i<path.length-1;i++)obj=obj[path[i]];obj[path.at(-1)]=val;}
+function changeBinding(el){
+  if(busy)return;
+  const bind=el.dataset.bind;if(!bind)return;let p=bind.split('.'),value=el.type==='number'?Number(el.value):el.value;
+  if(el.type==='number'&&(!el.value||!Number.isFinite(value))){toast('Enter a finite number.');render();return;}
+  if(p[0]==='objective'){objective=value;optResult=null;render();return;}
+  if(p[0]==='var'){let i=Number(p[1]);variableRows[i][p[2]]=value;if(p[2]==='key'){const v=variableFrom(value);variableRows[i].lower=Math.max(v.min,Math.min(v.value*.8,v.value-1));variableRows[i].upper=Math.min(v.max,Math.max(v.value*1.2,v.value+1));}optResult=null;render();return;}
+  if(p[0]==='constraint'){constraints[Number(p[1])][p[2]]=value;optResult=null;sensitivity=null;render();return;}
+  if(bind==='sweepVar'){sweepVar=value;const v=variableFrom(value);sweepLo=Math.max(v.min,Math.min(v.value*.8,v.value-1));sweepHi=Math.min(v.max,Math.max(v.value*1.2,v.value+1));sensitivity=null;render();return;}
+  if(bind==='sweepLo'){sweepLo=value;sensitivity=null;render();return;}if(bind==='sweepHi'){sweepHi=value;sensitivity=null;render();return;}if(bind==='sweepPoints'){sweepPoints=value;sensitivity=null;render();return;}if(bind==='sweepMetric'){sweepMetric=value;render();return;}
+  remember();const n=config.nodes.find(x=>x.id===selected?.id);
+  if(bind==='name'&&n)n.name=String(value).slice(0,50)||n.id;
+  else if(p[0]==='node'&&n){if(p[1]==='reactant')value=Number(value);setDeep(n.p,p.slice(1),value);}
+  else if(p[0]==='solver')setDeep(config.solver,p.slice(1),value);
+  else if(p[0]==='econ'){if(['productIndex','reactantIndex'].includes(p[1]))value=Number(value);setDeep(config.economics,p.slice(1),value);}
+  else if(p[0]==='comp')setDeep(config.components,p.slice(1),value);
+  latest=null;stale=true;optResult=null;sensitivity=null;render();
+}
+function download(name,body,type='text/csv'){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([body],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');}
+function exportStreams(){if(!latest?.ok)return toast('Run a converged simulation first.');const r=latest.result;download('processiq-streams.csv',csv([['stream','from','to','mass kg/h','kmol/h','T C','P kPa abs','density kg/m3','Cp kJ/kg/K','sensible H kW',...config.components.map(c=>c.name+' kg/h')],...config.edges.map(e=>{const s=r.streams[e.id];return [e.id,e.from,e.to,s.mass,s.molar,s.T,s.P,s.density,s.cp,s.H,...s.m];})]));}
+function exportEquipment(){if(!latest?.ok)return toast('Run a converged simulation first.');download('processiq-equipment.csv',csv([['equipment','type','heat kW','power kW','reaction heat kW','mass residual kg/h','energy residual kW','equipment metrics'],...config.nodes.map(n=>{const r=latest.result.equipment[n.id];return [n.name,n.type,r.heat,r.power,r.reactionHeat,r.massResidual,r.energyResidual,JSON.stringify(r.metrics)];})]));}
+function exportOpt(){const o=optResult;if(!o?.best)return;download('processiq-optimization.csv',csv([['measure','unit','original','optimized','change'],...Object.keys(metricDefs).map(k=>[metricDefs[k][0],metricDefs[k][1],o.base.metrics?.[k],o.best.assessment.metrics[k],o.base.metrics?o.best.assessment.metrics[k]-o.base.metrics[k]:null]),...o.variables.map((v,i)=>[v.label,v.unit,o.baseConfig.nodes.find(n=>n.id===v.id).p[v.key],o.best.values[i],o.best.values[i]-o.baseConfig.nodes.find(n=>n.id===v.id).p[v.key]]),...o.best.assessment.checks.map(c=>['Constraint: '+metricDefs[c.metric][0],c.op,c.limit,c.value,c.pass]) ]));}
+function exportSweep(){if(!sensitivity)return;download('processiq-sensitivity.csv',csv([['independent variable: '+sensitivity.variable.label,'converged','feasible','error',...Object.keys(metricDefs)],...sensitivity.rows.map(r=>[r.x,r.ok,r.feasible,r.error,...Object.keys(metricDefs).map(k=>r.metrics?.[k])])]));}
+function loadLocal(){try{const raw=localStorage.getItem('processiq-flowsheet-v1');if(!raw)return toast('No saved flowsheet in this browser.');loadJSON(raw);}catch(e){toast('Could not load local file: '+e.message);}}
+function loadJSON(raw){
+  const data=JSON.parse(raw),c=data.config??data;
+  if(!c||!Array.isArray(c.nodes)||!Array.isArray(c.edges)||!Array.isArray(c.components)||c.nodes.length>100||c.edges.length>250||c.components.length<1||c.components.length>12||!c.economics||!c.solver)throw Error('Invalid ProcessIQ configuration');
+  for(const n of c.nodes)if(!definitions[n.type]||typeof n.id!=='string'||typeof n.name!=='string'||!n.p||!Number.isFinite(n.x)||!Number.isFinite(n.y))throw Error('Invalid equipment record');
+  if(c.nodes.some(n=>n.type==='reactor'&&!Array.isArray(n.p.reactions))||c.nodes.some(n=>n.type==='feed'&&!Array.isArray(n.p.fractions))||c.nodes.some(n=>n.type==='separator'&&!Array.isArray(n.p.recoveries)))throw Error('Invalid equipment parameters');
+  if(c.components.some(x=>!x||typeof x.name!=='string')||!Array.isArray(c.economics.rawPrices)||!Array.isArray(c.economics.productPrices))throw Error('Invalid component data');
+  currentExample=examples[data.example]?data.example:'custom';view='builder';setConfig(c);fit();render();toast('Configuration loaded.');
+}
+async function perform(action){
+  if(busy&&action!=='print'){toast('Please wait for the numerical search to finish.');return;}
+  switch(action){
+    case 'simulate':run();break;
+    case 'reset':if(currentExample==='custom'){toast('Choose an example first.');return;}setConfig(examples[currentExample]());fit();render();break;
+    case 'blank':{currentExample='custom';const c=manufacturing();c.name='Untitled process';c.nodes=[];c.edges=[];setConfig(c);fit();render();break;}
+    case 'undo':{const c=undo.pop();if(!c)return toast('No previous change.');config=c;selected=null;connectedFrom=null;latest=null;optResult=null;sensitivity=null;stale=true;render();break;}
+    case 'pan':panMode=!panMode;render();break;case 'zoomout':zoom(1.25);break;case 'zoomin':zoom(.8);break;case 'fit':fit();renderCanvas();break;
+    case 'delete':{if(!selected)return;remember();if(selected.kind==='edge')config.edges=config.edges.filter(e=>e.id!==selected.id);else {config.nodes=config.nodes.filter(n=>n.id!==selected.id);config.edges=config.edges.filter(e=>e.from!==selected.id&&e.to!==selected.id);}selected=null;connectedFrom=null;optResult=null;sensitivity=null;changed();break;}
+    case 'addreaction':{const n=config.nodes.find(n=>n.id===selected?.id);if(!n||n.type!=='reactor')return;remember();const a=n.p.reactant,b=(a+1)%config.components.length;let nu=config.components.map(()=>0);nu[a]=-1;if(a!==b)nu[b]=config.components[a].mw/config.components[b].mw;n.p.reactions.push({name:'Reaction '+(n.p.reactions.length+1),nu,kRef:1,E:30,Tref:75,dH:0});changed();break;}
+    case 'addcomponent':{if(config.components.length>=12)return toast('Maximum 12 components.');remember();config.components.push({name:'Component '+(config.components.length+1),mw:100,cp:2.5,density:1000});config.economics.rawPrices.push(0);config.economics.productPrices.push(0);config.nodes.forEach(n=>{if(n.type==='feed')n.p.fractions.push(0);if(n.type==='separator')n.p.recoveries.push(0);if(n.type==='reactor')n.p.reactions.forEach(r=>r.nu.push(0));});changed();render();break;}
+    case 'addvar':{if(variableRows.length>=4)return toast('Choose no more than four variables.');const v=availableVariables(config).find(v=>!variableRows.some(r=>r.key===v.id+'|'+v.key));if(!v)return toast('No more supported variables.');variableRows.push({key:v.id+'|'+v.key,lower:Math.max(v.min,Math.min(v.value*.8,v.value-1)),upper:Math.min(v.max,Math.max(v.value*1.2,v.value+1))});optResult=null;render();break;}
+    case 'addcon':constraints.push({metric:'production',op:'min',limit:0});optResult=null;sensitivity=null;render();break;
+    case 'optimize':{
+      const variables=variableRows.map(r=>({...variableFrom(r.key),lower:r.lower,upper:r.upper})),baseConfig=copy(config);busy=true;optResult=null;render();$('opt-progress').innerHTML='<div class="progress"></div><p class="hint">Solving candidate flowsheets…</p>';
+      try{optResult=await optimize(baseConfig,{objective,variables,constraints:copy(constraints)},p=>{if($('opt-progress'))$('opt-progress').innerHTML='<div class="progress"></div><p class="hint">'+p.count+' evaluated · '+p.feasible+' feasible'+(p.best==null?'':' · best '+esc(metricFormat(objective,p.best)))+'</p>';});optResult.baseConfig=baseConfig;originalConfig=baseConfig;toast(optResult.best?'Optimization complete.':'No feasible candidate found.');}catch(e){toast(e.message);$('opt-output').innerHTML='<div class="alert error">'+esc(e.message)+'</div>';}
+      busy=false;render();break;}
+    case 'applyopt':if(!optResult?.best)return;remember();config=copy(optResult.best.config);latest=assessment(config);stale=false;toast('Optimized conditions applied.');render();break;
+    case 'restoreopt':if(!originalConfig)return toast('No original conditions to restore.');remember();config=copy(originalConfig);latest=assessment(config);stale=false;toast('Original conditions restored.');render();break;
+    case 'sweep':{
+      const v=variableFrom(sweepVar);if(!v)return toast('Choose a valid variable.');busy=true;sensitivity=null;render();$('sweep-progress').innerHTML='<div class="progress"></div>';
+      try{const rows=await sweep(config,v,sweepLo,sweepHi,sweepPoints,copy(constraints),i=>{if($('sweep-progress'))$('sweep-progress').innerHTML='<div class="progress"></div><p class="hint">'+i+' samples evaluated</p>';});sensitivity={rows,variable:v};toast('Sensitivity sweep complete.');}catch(e){toast(e.message);}busy=false;render();break;}
+    case 'csvstreams':exportStreams();break;case 'csvequipment':exportEquipment();break;case 'csvopt':exportOpt();break;case 'csvsweep':exportSweep();break;
+    case 'print':window.print();break;
+  }
+}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;if(busy)return toast('Please wait for the numerical search to finish.');view=b.dataset.view;render();});
+$('main').addEventListener('click',e=>{const a=e.target.closest('[data-act]'),b=e.target.closest('[data-add]'),v=e.target.closest('[data-delvar]'),c=e.target.closest('[data-delcon]'),r=e.target.closest('[data-remove-reaction]');if(a)perform(a.dataset.act);else if(b&&!busy)addNode(b.dataset.add);else if(v&&!busy){variableRows.splice(Number(v.dataset.delvar),1);optResult=null;render();}else if(c&&!busy){constraints.splice(Number(c.dataset.delcon),1);optResult=null;sensitivity=null;render();}else if(r&&!busy){const n=config.nodes.find(n=>n.id===selected?.id);remember();n.p.reactions.splice(Number(r.dataset.removeReaction),1);changed();}});
+$('main').addEventListener('change',e=>{if(e.target.id==='examples'){if(examples[e.target.value]){currentExample=e.target.value;viewBox={x:0,y:0,w:960,h:540};setConfig(examples[currentExample]());}else {currentExample='custom';config.name='Custom flowsheet';resetAnalysis();render();}}else changeBinding(e.target);});
+$('main').addEventListener('pointerdown',pointerDown);window.addEventListener('pointermove',pointerMove);window.addEventListener('pointerup',pointerUp);
+$('main').addEventListener('wheel',e=>{if(e.target.closest('#flowsheet')){e.preventDefault();zoom(e.deltaY>0?1.12:.89);}},{passive:false});
+$('main').addEventListener('dragstart',e=>{const b=e.target.closest('[data-add]');if(b)e.dataTransfer.setData('text/plain',b.dataset.add);});
+$('main').addEventListener('dragover',e=>{if(e.target.closest('#flowsheet'))e.preventDefault();});
+$('main').addEventListener('drop',e=>{if(e.target.closest('#flowsheet')){e.preventDefault();addNode(e.dataTransfer.getData('text/plain'),svgPoint(e));}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){connectedFrom=null;renderCanvas();}if(e.target.matches('input,select,textarea'))return;if(e.key==='Delete'||e.key==='Backspace'){if(view==='builder'){e.preventDefault();perform('delete');}}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&view==='builder'){e.preventDefault();perform('undo');}});
+$('run').addEventListener('click',()=>{if(!busy)run();});
+$('save').addEventListener('click',()=>{try{localStorage.setItem('processiq-flowsheet-v1',JSON.stringify({version:1,example:currentExample,config}));toast('Flowsheet saved in this browser.');}catch(e){toast('Local storage unavailable. Export JSON instead.');}});
+$('export').addEventListener('click',()=>download('processiq-flowsheet.json',JSON.stringify({version:1,example:currentExample,config},null,2),'application/json'));
+$('import').addEventListener('click',()=>{if(busy)return;$('file').click();});
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(f){try{if(f.size>2e6)throw Error('File is too large');loadJSON(await f.text());}catch(err){toast('Import failed: '+err.message);}}e.target.value='';});
+// Expose explicit local load without relying on an implicit autosave.
+const loadButton=document.createElement('button');loadButton.className='btn subtle';loadButton.id='load';loadButton.textContent='Load local';$('save').after(loadButton);loadButton.addEventListener('click',loadLocal);
+resetAnalysis();run(false);
+</script>
+</body></html>
