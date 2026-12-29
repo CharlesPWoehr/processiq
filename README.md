@@ -19,7 +19,7 @@ ProcessIQ is a desktop-first, browser-based chemical engineering prototype that 
 
 ## Quick start
 
-1. Open the live demo or download and double-click `index.html` (bundled and offline-capable).
+1. Open the live demo or download and double-click `index.html` (bundled and offline-capable). The **How to use** guide is available in the site header.
 2. Start with **Build**, where the continuous manufacturing example loads automatically. Select equipment or a stream to inspect its properties. Click **Run simulation** to view the four key performance indicators.
 3. Choose **Optimize**. Select the objective and variables, then run the preconfigured bounded search. Compare original and optimized performance, and apply or restore the conditions. Bounds, constraints and convergence are available under expandable details.
 4. Use **Advanced analysis** within Simulate or Optimize to sweep a variable. Expand model settings for component properties, utility costs and emissions factors. Detailed stream calculations, engineering balances and cost breakdowns remain available under Simulate.
@@ -101,7 +101,7 @@ The 29-test suite checks independent engineering benchmarks and model behavior:
 | `engine.test.js` | Independent benchmark and regression tests |
 | `index.html` | Generated self-contained application, served by GitHub Pages |
 
-There are no external JavaScript or CSS dependencies. Save files remain in the browser; no data is sent to a server.
+There are no external JavaScript or CSS dependencies. IBM Plex Sans and DM Mono are bundled as unmodified OFL-licensed fonts (license notices in `fonts.css`). Save files remain in the browser; no data is sent to a server.
 
 ## Limitations and next steps
 Constant-property, single-phase liquid approximation. No flash/VLE, distillation, phase changes, compressibility, hazardous-substance database, process safety or dynamic controls. Heat transfer coefficients and separator selectivity are user assumptions. CSTR supports parallel first-order reactions consuming one common reactant; no reversible or coupled nonlinear kinetics. Pressure drops require positive absolute outlet pressure but do not model cavitation or pump curves. No detailed CAPEX or lifecycle assessment; optional simple capital payback is capital divided by modeled positive annual contribution, not incremental discounted cash flow. Equipment capacity is represented by aggregate stream and user constraints rather than detailed equipment ratings. A promising next step is validated property packages, equipment cost curves, more advanced kinetics and benchmark cases against established process simulators.

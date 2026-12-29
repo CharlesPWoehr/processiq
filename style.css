@@ -40,3 +40,39 @@ body{font-size:14px;line-height:1.48}
 @media(max-width:850px){.topbar{grid-template-columns:1fr auto;height:auto;min-height:68px;gap:5px;padding:12px 17px}.topbar nav{grid-column:1/-1;grid-row:2;justify-content:center}.project-menu{grid-row:1;grid-column:2}.brand strong{font-size:24px}.workspace{grid-template-columns:130px minmax(0,1fr);height:450px;min-height:450px}.workspace.has-selection{grid-template-columns:130px minmax(0,1fr);height:auto}.workspace-center{height:450px}.properties{grid-column:1/-1;max-height:none}.primary-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.opt-steps{grid-template-columns:1fr}.opt-step+.opt-step{border-left:0;border-top:1px solid var(--border)}.results-overview{align-items:flex-start;flex-direction:column;gap:12px}.outcome-footer{flex-direction:column;align-items:flex-start}.page-head{align-items:flex-start}.page-head .actions{justify-content:flex-start}}
 @media print{.disclosure{break-inside:avoid}.topbar,.quiet-footer,.opt-setup,.disclosure>summary::before,.btn{display:none!important}.page{padding:0}.results-overview{box-shadow:none}}
 .results-note{font-size:12px;color:var(--muted);margin:2px 0 18px}
+
+/* Industrial type system: IBM Plex for interface, DM Mono for numerical readouts. */
+:root{--font-ui:"IBM Plex Sans","Segoe UI",Arial,sans-serif;--font-data:"DM Mono",Consolas,"Liberation Mono",monospace}
+body{font-family:var(--font-ui);font-size:14px;line-height:1.48}
+h1,h2,h3,.brand strong,.nav-number{font-family:var(--font-ui);font-weight:700}
+.brand strong{letter-spacing:-.7px}
+.page-head h1{font-size:31px;letter-spacing:-.55px}
+.brand small,.canvas-footer,.hint{letter-spacing:.02em}
+.kpi b,.comparison-hero strong,.outcome-gain strong{font-family:var(--font-data);font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:-1.1px}
+.kpi b{font-size:clamp(21px,2.1vw,29px)}
+.outcome-gain strong{font-size:30px}.comparison-hero strong{font-size:26px}
+td.num{font-variant-numeric:tabular-nums}
+td.num strong,.props-rows b,.formula{font-family:var(--font-data);font-weight:400;font-size:.95em}
+.topbar-tools{display:flex;align-items:center;justify-content:flex-end;gap:17px;min-width:0}
+.guide-link{border:0;white-space:nowrap;color:var(--muted);font-weight:700;background:transparent;font-size:13px;padding:10px 0;cursor:pointer}
+.guide-link:hover,.guide-link.active{color:var(--accent-dark);text-decoration:underline;text-underline-offset:4px}
+.topbar-tools .project-menu{flex:none}
+.guide-intro{max-width:850px;margin:1px 0 22px}
+.guide-intro h1{font-size:36px;line-height:1.13;letter-spacing:-.65px;margin:6px 0 8px}
+.guide-intro p{color:var(--muted);font-size:15px;margin:0}
+.guide-steps{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:10px;background:#fff}
+.guide-step{display:grid;grid-template-columns:54px minmax(0,1fr);gap:20px;align-items:start;padding:21px 25px}
+.guide-step+.guide-step{border-top:1px solid var(--border)}
+.guide-number{display:grid;place-items:center;width:46px;height:46px;color:var(--accent-dark);background:var(--light);border:1px solid #d2e8e4;border-radius:7px;font:21px var(--font-data)}
+.guide-label{font-size:11px;font-weight:700;letter-spacing:.55px;text-transform:uppercase;color:var(--accent)}
+.guide-step h2{font-size:18px;margin:2px 0 5px;letter-spacing:-.15px}
+.guide-step p{max-width:900px;color:#49616e;line-height:1.5;margin:0;font-size:14px}
+.guide-extra{padding:17px 4px 15px}
+.guide-extra h2{margin:0 0 3px;font-size:15px}
+.guide-extra p{font-size:13px;color:var(--muted);margin:0}
+.guide-purpose{background:#e8f2f2;border:1px solid #d2e5e5;padding:25px;border-radius:10px;display:flex;align-items:flex-start;justify-content:space-between;gap:25px}
+.guide-purpose h2{font-size:24px;margin:4px 0 8px;letter-spacing:-.5px}
+.guide-purpose p{max-width:870px;font-size:14px;color:#355463;margin:0 0 8px;line-height:1.55}
+.guide-purpose .guide-caution{color:#617785;font-size:12px;margin:0}
+.guide-purpose>.btn{align-self:center}
+@media(max-width:850px){.topbar-tools{grid-row:1;grid-column:2;gap:10px}.guide-link{font-size:12px}.guide-purpose{flex-direction:column}.guide-purpose>.btn{align-self:flex-start}.guide-step{padding:17px;gap:10px;grid-template-columns:44px 1fr}.guide-intro h1{font-size:30px}}

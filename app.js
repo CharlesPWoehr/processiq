@@ -40,8 +40,9 @@ function selectField(label,value,bind,options){return '<label class="field"><spa
 function table(head,rows){return '<div class="table-wrap"><table><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((x,i)=>'<td'+(i?' class="num"':'')+'>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
 function kpi(label,val,sub){return '<div class="panel kpi"><div class="eyebrow">'+esc(label)+'</div><b>'+esc(val)+'</b><small>'+esc(sub)+'</small></div>';}
 function render(){keepOpen();$('nav').innerHTML=navItems.map(([v,t],i)=>'<button data-view="'+v+'" class="'+(view===v?'active':'')+'" '+(view===v?'aria-current="page"':'')+'><span class="nav-number">'+(i+1)+'</span>'+t+'</button>').join('');
-  $('main').innerHTML='<div class="page '+(view==='builder'?'build-page':'analysis-page')+'">'+({builder:renderBuilder,results:renderResults,optimization:renderOptimization,docs:renderDocs}[view]||renderBuilder)()+'</div>';
+  $('main').innerHTML='<div class="page '+(view==='builder'?'build-page':'analysis-page')+'">'+({builder:renderBuilder,results:renderResults,optimization:renderOptimization,guide:renderGuide,docs:renderDocs}[view]||renderBuilder)()+'</div>';
   if(view==='builder'){renderCanvas();renderProperties();}
+  $('guide-link').classList.toggle('active',view==='guide');$('guide-link').setAttribute('aria-current',view==='guide'?'page':'false');$('guide-link').disabled=busy;
   $('project-menu').querySelectorAll('button').forEach(b=>b.disabled=busy);
 }
 function goTo(v,solve=false){if(busy)return toast('Please wait for the numerical search to finish.');view=v;if(v==='builder')selected=null;if(solve)run(false);else render();window.scrollTo(0,0);}
@@ -264,6 +265,16 @@ function renderSensitivity(){
   (rows?'<div class="panel section"><div class="section-head"><div><h2>'+esc(metricDefs[sweepMetric][0])+' vs. '+esc(sv.label)+'</h2><p>'+rows.filter(r=>r.feasible).length+' feasible · '+rows.filter(r=>!r.ok).length+' failed solves of '+rows.length+'</p></div>'+btn('Export CSV','csvsweep')+'</div>'+chart(rows,sweepMetric,metricDefs[sweepMetric][0],sv.label+' ('+sv.unit+')')+'<div class="legend"><span><i style="background:#0b8c89"></i>Feasible</span><span><i style="background:#d08d44"></i>Constraint violated</span><span>Missing point = failed simulation</span></div>'+table(['Independent variable','Metric value','Feasibility'],rows.map(r=>[num(r.x,4),r.ok?metricFormat(sweepMetric,r.metrics[sweepMetric]):'—',r.feasible?'<span class="pass">Feasible</span>':r.ok?'<span class="fail">Constraint violated</span>':'<span class="fail">'+esc(r.error)+'</span>']))+'</div>':'');
 }
 const assumptions='<p class="hint">Steady-state, single liquid phase; additive component volumes, constant densities and sensible heat capacities. Reference temperature 25 °C. No vapor-liquid equilibrium, rigorous thermodynamics, dynamic control, pressure-dependent kinetics, phase changes, multiphase hydraulics or detailed equipment sizing. All economic and emissions estimates are illustrative. Not certified industrial design or equipment-control software.</p>';
+function renderGuide(){
+  const steps=[
+    ['Build','Choose an example or start a new process.','Continuous Manufacturing is already loaded. Switch examples using the dropdown. For a custom process, select New blank process and add equipment.'],
+    ['Connect & edit','Arrange equipment and specify operating conditions.','Drag equipment to move it. Click a filled outlet port, then a hollow inlet port to connect a stream. Click a unit to change its properties; open Advanced Settings for additional inputs. Scroll to zoom, use Pan to move the view, or Fit to see the entire process.'],
+    ['Simulate','Run the process model and review performance.','Click Run simulation. The results show production or throughput, product yield where relevant, utility energy demand, and annual operating cost. Expand the detailed sections to inspect streams, balances, and cost assumptions.'],
+    ['Optimize','Compare operating conditions and decide what to change.','Choose an objective and the operating variables, then click Run optimization. Example bounds and constraints are prefilled; adjust them in Advanced Settings if needed. Review the original and optimized conditions and tradeoffs. Apply optimized conditions to update the process, or restore the original.']
+  ];
+  return '<section class="guide-intro"><div class="eyebrow">Quick start guide</div><h1>How to use ProcessIQ</h1><p>From a process flowsheet to a simulated and optimized operating point in four simple steps.</p></section><ol class="guide-steps">'+steps.map(([label,title,desc],i)=>'<li class="guide-step"><span class="guide-number">'+String(i+1).padStart(2,'0')+'</span><div class="guide-step-copy"><div class="guide-label">'+esc(label)+'</div><h2>'+esc(title)+'</h2><p>'+esc(desc)+'</p></div></li>').join('')+'</ol><section class="guide-extra"><h2>Optional tools</h2><p>Use Advanced analysis to sweep a variable, or the Project menu to save, import, export, reset, and view engineering documentation.</p></section><section class="guide-purpose"><div><div class="eyebrow">Why ProcessIQ?</div><h2>Purpose of the website</h2><p>ProcessIQ helps chemical engineers explore how changes in operating conditions affect a process before implementing them. It models steady-state material and energy balances and equipment behavior, then compares production, operating cost, energy use, and environmental tradeoffs to identify promising operating conditions.</p><p class="guide-caution">Designed for learning and preliminary engineering analysis. The models and prices are simplified and illustrative; results are not certified industrial design or operating recommendations.</p></div>'+btn('Start building →','gobuild','primary')+'</section>';
+}
+
 function renderDocs(){
   return header('Model documentation','Transparent equations and assumptions for preliminary process analysis.')+'<div class="alert">Engineering prototype for educational and preliminary investigation. Verify against property data, equipment curves, safety constraints, detailed simulation and qualified engineering review before real-world decisions.</div><div class="doc-grid">'+[
   ['Material stream','Flow is entered in kg/h. Component molar flow is mass flow divided by molecular weight. Additive liquid volumes set mixture density; mass-weighted heat capacities set sensible heat flow.','Q = Σ(mᵢ/ρᵢ); H = Σ(mᵢCpᵢ)(T−25)/3600'],
@@ -314,6 +325,7 @@ async function perform(action){
   switch(action){
     case 'simulate':goTo('results',true);break;
     case 'goopt':goTo('optimization');break;
+    case 'gobuild':goTo('builder');break;
     case 'closeprops':selected=null;connectedFrom=null;renderProperties();renderCanvas();break;
     case 'docs':goTo('docs');break;
     case 'reset':if(currentExample==='custom'){toast('Choose an example to reset.');return;}view='builder';setConfig(examples[currentExample]());fit();render();break;
@@ -339,11 +351,14 @@ async function perform(action){
     case 'print':window.print();break;
   }
 }
+$('guide-link').addEventListener('click',()=>goTo('guide'));
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;if(busy)return toast('Please wait for the numerical search to finish.');goTo(b.dataset.view,b.dataset.view==='results'&&!latest);});
 $('main').addEventListener('click',e=>{const a=e.target.closest('[data-act]'),b=e.target.closest('[data-add]'),v=e.target.closest('[data-delvar]'),c=e.target.closest('[data-delcon]'),r=e.target.closest('[data-remove-reaction]');if(a)perform(a.dataset.act);else if(b&&!busy)addNode(b.dataset.add);else if(v&&!busy){variableRows.splice(Number(v.dataset.delvar),1);optResult=null;render();}else if(c&&!busy){constraints.splice(Number(c.dataset.delcon),1);optResult=null;sensitivity=null;render();}else if(r&&!busy){const n=config.nodes.find(n=>n.id===selected?.id);remember();n.p.reactions.splice(Number(r.dataset.removeReaction),1);changed();}});
 $('main').addEventListener('change',e=>{if(e.target.dataset.variable){if(busy)return;const key=e.target.dataset.variable,v=variableFrom(key);if(e.target.checked){if(variableRows.length>=4){e.target.checked=false;return toast('Choose up to four variables.');}if(v&&!variableRows.some(r=>r.key===key))variableRows.push(defaultRange(v));}else variableRows=variableRows.filter(r=>r.key!==key);optResult=null;optError='';render();return;}if(e.target.id==='examples'){if(examples[e.target.value]){currentExample=e.target.value;viewBox={x:0,y:55,w:960,h:540};setConfig(examples[currentExample]());}else {perform('blank');}}else changeBinding(e.target);});
 $('main').addEventListener('pointerdown',pointerDown);window.addEventListener('pointermove',pointerMove);window.addEventListener('pointerup',pointerUp);
-$('main').addEventListener('wheel',e=>{if(e.target.closest('#flowsheet')){e.preventDefault();zoom(e.deltaY>0?1.12:.89);}},{passive:false});
+// Normalize wheel units: fine trackpad events should zoom less than a mouse-wheel notch.
+function wheelZoomFactor(delta,mode=0){const px=delta*(mode===1?16:mode===2?400:1);return Math.exp(Math.max(-120,Math.min(120,px))*.0006);}
+$('main').addEventListener('wheel',e=>{if(e.target.closest('#flowsheet')&&e.deltaY!==0){e.preventDefault();zoom(wheelZoomFactor(e.deltaY,e.deltaMode));}},{passive:false});
 $('main').addEventListener('dragstart',e=>{const b=e.target.closest('[data-add]');if(b)e.dataTransfer.setData('text/plain',b.dataset.add);});
 $('main').addEventListener('dragover',e=>{if(e.target.closest('#flowsheet'))e.preventDefault();});
 $('main').addEventListener('drop',e=>{if(e.target.closest('#flowsheet')){e.preventDefault();addNode(e.dataTransfer.getData('text/plain'),svgPoint(e));}});
