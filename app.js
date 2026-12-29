@@ -5,7 +5,7 @@ const currency=v=>v==null?'—':(v<0?'−$':'$')+num(Math.abs(v),0);
 const compact=v=>v==null?'—':Math.abs(v)>=1e6?num(v/1e6,2)+'M':Math.abs(v)>=1000?num(v/1000,1)+'k':num(v,2);
 const pct=v=>v==null?'—':num(v*100,1)+'%';
 const metricFormat=(key,v)=>metricDefs[key]?.[1]==='fraction'||metricDefs[key]?.[1]==='mol/mol'?pct(v):metricDefs[key]?.[1]==='$/yr'?currency(v):num(v,2);
-let config=manufacturing(),currentExample='manufacturing',view='builder',selected=null,connectedFrom=null,panMode=false,viewBox={x:0,y:55,w:960,h:540},undo=[],latest=null,optResult=null,originalConfig=null,sensitivity=null,busy=false,toastTimer,stale=false;
+let config=manufacturing(),currentExample='manufacturing',view='guide',selected=null,connectedFrom=null,panMode=false,viewBox={x:0,y:55,w:960,h:540},undo=[],latest=null,optResult=null,originalConfig=null,sensitivity=null,busy=false,toastTimer,stale=false;
 let objective='margin',variableRows=[],constraints=[],sweepVar='',sweepLo=50,sweepHi=125,sweepPoints=35,sweepMetric='conversion';
 const navItems=[['builder','Build'],['results','Simulate'],['optimization','Optimize']];
 const opened=new Set();let optError='',sweepError='';
