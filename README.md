@@ -10,7 +10,7 @@ ProcessIQ is a desktop-first, browser-based chemical engineering prototype that 
 ## Features
 
 - Drag-and-drop flowsheet workspace with engineering symbols, directional streams, zoom/pan, undo, and contextual properties.
-- Eleven equipment/stream categories: feed, product, mixer, splitter, pump, pipe, heater/cooler, countercurrent heat exchanger, isothermal CSTR, recovery separator, recycle and purge.
+- Twelve equipment/stream categories: feed, product, mixer, splitter, pump, pipe, heater/cooler, countercurrent heat exchanger, isothermal CSTR, recovery separator, recycle and purge.
 - Material and sensible-energy balances, component mass/molar flows, temperature, absolute pressure, density, heat capacity and sensible enthalpy.
 - Topological solve order, damped iterative recycle convergence, validation and balance residuals.
 - Bounded numerical optimization across multiple supported variables; rejects nonconverged or infeasible models. Objectives include production, yield, contribution margin, costs, utilities, waste and utility-related emissions.
@@ -20,10 +20,10 @@ ProcessIQ is a desktop-first, browser-based chemical engineering prototype that 
 ## Quick start
 
 1. Open the live demo or download and double-click `index.html` (bundled and offline-capable).
-2. Start with **Continuous manufacturing**. Inspect the calculated stream flows and click a piece of equipment to edit its properties.
-3. Open **Optimization** and run the preconfigured bounded search. Compare the original and optimized process; apply or restore the conditions.
-4. Use **Sensitivity** to sweep a variable, or **Economics** to change component properties, utility costs and emissions factors.
-5. Export your configuration as JSON or stream/equipment/optimization/sensitivity tables as CSV.
+2. Start with **Build**, where the continuous manufacturing example loads automatically. Select equipment or a stream to inspect its properties. Click **Run simulation** to view the four key performance indicators.
+3. Choose **Optimize**. Select the objective and variables, then run the preconfigured bounded search. Compare original and optimized performance, and apply or restore the conditions. Bounds, constraints and convergence are available under expandable details.
+4. Use **Advanced analysis** within Simulate or Optimize to sweep a variable. Expand model settings for component properties, utility costs and emissions factors. Detailed stream calculations, engineering balances and cost breakdowns remain available under Simulate.
+5. Use the compact **Project** menu to save, import/export, reset or access engineering documentation. Sensitivity results can be exported from the expanded analysis.
 
 ## Models and engineering basis
 
